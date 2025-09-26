@@ -6,8 +6,37 @@ using System.Text;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// JWT Secret Key
+builder.Services.AddCors(options =>
+{
+    options.AddPolicy(name: "AllowAllPolicy",
+        builder =>
+        {
+            builder.AllowAnyOrigin()
+                   .AllowAnyMethod()
+                   .AllowAnyHeader();
+        });
+});
+
+// Clave Secreta para firmar y validar tokens. Debe ser consistente con el generador de tokens.
 var key = Encoding.UTF8.GetBytes("EstaEsUnaClaveSuperSeguraDe32Bytes!");
+
+// Configuración de JWT Authentication
+//builder.Services.AddAuthentication(options =>
+//{
+//    options.DefaultAuthenticateScheme = JwtBearerDefaults.AuthenticationScheme;
+//    options.DefaultChallengeScheme = JwtBearerDefaults.AuthenticationScheme;
+//})
+//    .AddJwtBearer(options =>
+//    {
+//        options.TokenValidationParameters = new TokenValidationParameters
+//        {
+//            ValidateIssuer = false, // Dejar en 'false' para desarrollo. En producción, establece a 'true' y define el emisor.
+//            ValidateAudience = false, // Dejar en 'false' para desarrollo. En producción, establece a 'true' y define la audiencia.
+//            ValidateLifetime = true,
+//            ValidateIssuerSigningKey = true,
+//            IssuerSigningKey = new SymmetricSecurityKey(key)
+//        };
+//    });
 
 // JWT configuration
 builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
@@ -21,6 +50,18 @@ builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
             ValidateIssuerSigningKey = true,
             IssuerSigningKey = new SymmetricSecurityKey(key)
         };
+
+        // *** Delegado para Diagnóstico de Errores ***
+        options.Events = new JwtBearerEvents
+        {
+            OnAuthenticationFailed = context =>
+            {
+                // Este código imprimirá el error exacto en la consola
+                Console.WriteLine($"Authentication Failed: {context.Exception.Message}");
+                return Task.CompletedTask;
+            }
+        };
+        // *** Fin del Diagnóstico ***
     });
 
 // Add services to the container.
@@ -37,6 +78,8 @@ builder.Services.RegisterDatabase(configuration);
 
 builder.Services.AddSwaggerGen(options =>
 {
+    options.SwaggerDoc("v1", new OpenApiInfo { Title = "Loan API", Version = "v1" });
+
     options.AddSecurityDefinition("Bearer", new OpenApiSecurityScheme
     {
         Name = "Authorization",
@@ -44,7 +87,7 @@ builder.Services.AddSwaggerGen(options =>
         Scheme = "Bearer",
         BearerFormat = "JWT",
         In = ParameterLocation.Header,
-        Description = "Introduce tu token JWT aquí"
+        Description = "Introduce tu token JWT aquí (solo el valor, sin 'Bearer ')"
     });
 
     options.AddSecurityRequirement(new OpenApiSecurityRequirement
@@ -79,6 +122,9 @@ if (app.Environment.IsDevelopment())
 
 app.UseHttpsRedirection();
 
+
+app.UseRouting();
+app.UseCors("AllowAllPolicy");
 app.UseAuthentication();
 app.UseAuthorization();
 

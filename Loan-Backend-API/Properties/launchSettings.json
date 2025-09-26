@@ -1,6 +1,4 @@
 {
-  "launchUrl": "swagger",
-  "applicationUrl": "https://localhost:7219/",
   "profiles": {
     "http": {
       "commandName": "Project",
@@ -27,7 +25,24 @@
       },
       "publishAllPorts": true,
       "useSSL": true
+    },
+    "IIS Express": {
+      "commandName": "IISExpress",
+      "launchBrowser": true,
+      "environmentVariables": {
+        "ASPNETCORE_ENVIRONMENT": "Development"
+      }
     }
   },
-  "$schema": "https://json.schemastore.org/launchsettings.json"
+  "launchUrl": "swagger",
+  "applicationUrl": "https://localhost:7219/",
+  "$schema": "https://json.schemastore.org/launchsettings.json",
+  "iisSettings": {
+    "windowsAuthentication": false,
+    "anonymousAuthentication": true,
+    "iisExpress": {
+      "applicationUrl": "http://localhost:56178/",
+      "sslPort": 44374
+    }
+  }
 }

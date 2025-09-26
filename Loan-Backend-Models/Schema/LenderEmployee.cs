@@ -1,4 +1,5 @@
 ﻿using Loan_Backend_Models.Commons;
+using Loan_Backend_Models.Schema.Auth;
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 
@@ -32,5 +33,6 @@ namespace Loan_Backend_Models.Schema
 
         public required Lender Lender { get; set; }
         public IEnumerable<LoanCustomer>? LoanCustomers { get; set; }
+        public required User User { get; set; }
     }
 }

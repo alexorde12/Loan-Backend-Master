@@ -12,20 +12,20 @@ namespace Loan_Backend_Models.Schema.Auth
         public long Id { get; set; }
 
         [StringLength(50)]
-        public required string Name { get; set; }
+        public required string Username { get; set; }
 
         [StringLength(50)]
-        public required string Lastname { get; set; }
+        public required string Password { get; set; }
 
-        [StringLength(15)]
-        public required string Phone { get; set; }
-
-        [StringLength(100)]
-        public required string Email { get; set; }
+        [StringLength(10)]
+        public required string Status { get; set; }
 
         public long Rol_Id { get; set; }
 
+        public long LenderEmployee_Id { get; set; }
+
 
         public required Rol Rol { get; set; }
+        public required LenderEmployee LenderEmployee { get; set; }
     }
 }

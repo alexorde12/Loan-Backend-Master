@@ -3,6 +3,7 @@
     public enum UserStatuses
     {
         Active = 1,
-        Inactive = 2
+        Inactive = 2,
+        Suspended = 3
     }
 }
