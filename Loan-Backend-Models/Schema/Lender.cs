@@ -1,0 +1,22 @@
+﻿using Loan_Backend_Models.Commons;
+using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
+
+namespace Loan_Backend_Models.Schema
+{
+    public class Lender : Audit
+    {
+        [Key]
+        [DatabaseGenerated(DatabaseGeneratedOption.Identity)]
+        public long Id { get; set; }
+
+        [StringLength(100)]
+        public required string RepresentativeName { get; set; }
+
+        [StringLength(15)]
+        public required string Phone { get; set; }
+
+
+        public IEnumerable<LoanCustomer>? LoanCustomer { get; set; }
+    }
+}

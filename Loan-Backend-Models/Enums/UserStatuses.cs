@@ -1,0 +1,8 @@
+﻿namespace Loan_Backend_Models.Enums
+{
+    public enum UserStatuses
+    {
+        Active = 1,
+        Inactive = 2
+    }
+}

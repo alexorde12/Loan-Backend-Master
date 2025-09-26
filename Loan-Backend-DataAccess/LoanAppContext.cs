@@ -1,0 +1,26 @@
+﻿using Loan_Backend_Models.Schema;
+using Loan_Backend_Models.Schema.Auth;
+using Microsoft.EntityFrameworkCore;
+
+namespace Loan_Backend_DataAccess
+{
+    public class LoanAppContext(DbContextOptions<LoanAppContext> options) : DbContext(options)
+    {
+        #region Auth DbSets
+        public DbSet<User> Users { get; set; }
+        public DbSet<Rol> Roles { get; set; }
+        #endregion
+
+        #region Business DbSets
+        public DbSet<Lender> Lenders { get; set; }
+        public DbSet<LenderEmployee> LenderEmployees { get; set; }
+        public DbSet<Customer> Customers { get; set; }
+        public DbSet<LoanCustomer> LoanCustomers { get; set; }
+        public DbSet<Document> Documents { get; set; }
+        public DbSet<Loan> Loans { get; set; }
+        public DbSet<Payment> Payments { get; set; }
+        public DbSet<Receipt> Receipts { get; set; }
+        public DbSet<PaymentPlan> PaymentPlans { get; set; }
+        #endregion
+    }
+}

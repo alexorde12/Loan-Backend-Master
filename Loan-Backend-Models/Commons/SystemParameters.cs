@@ -1,0 +1,13 @@
+﻿namespace Loan_Backend_Models.Commons
+{
+    public static class SystemParameters
+    {
+        public static readonly string DatabaseConnectionTypeState = "MySqlServerActiveConnection";
+        public static readonly string DatabaseMySqlConnectionstring = "LoanMySQLConnection";
+        public static readonly string DatabaseSqlServerConnectionstring = "LoanSQLServerConnection";
+        public const string EndpointsPrefix = "api/[controller]";
+
+        public static readonly string PaymentReceiptType = "Payment";
+        public static readonly string PaymentPlanReceiptType = "PaymentPlan";
+    }
+}
