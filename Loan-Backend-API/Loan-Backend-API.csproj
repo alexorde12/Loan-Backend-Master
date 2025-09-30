@@ -20,6 +20,7 @@
   <ItemGroup>
     <ProjectReference Include="..\Loan-Backend-DataAccess\Loan-Backend-DataAccess.csproj" />
     <ProjectReference Include="..\Loan-Backend-Models\Loan-Backend-Models.csproj" />
+    <ProjectReference Include="..\Loan-Backend-Services\Loan-Backend-Services.csproj" />
   </ItemGroup>
 
 </Project>

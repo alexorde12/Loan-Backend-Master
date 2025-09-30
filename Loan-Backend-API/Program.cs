@@ -1,4 +1,5 @@
 using Loan_Backend_API.Extensions;
+using Loan_Backend_API.Middlewares;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi.Models;
@@ -20,25 +21,6 @@ builder.Services.AddCors(options =>
 // Clave Secreta para firmar y validar tokens. Debe ser consistente con el generador de tokens.
 var key = Encoding.UTF8.GetBytes("EstaEsUnaClaveSuperSeguraDe32Bytes!");
 
-// Configuración de JWT Authentication
-//builder.Services.AddAuthentication(options =>
-//{
-//    options.DefaultAuthenticateScheme = JwtBearerDefaults.AuthenticationScheme;
-//    options.DefaultChallengeScheme = JwtBearerDefaults.AuthenticationScheme;
-//})
-//    .AddJwtBearer(options =>
-//    {
-//        options.TokenValidationParameters = new TokenValidationParameters
-//        {
-//            ValidateIssuer = false, // Dejar en 'false' para desarrollo. En producción, establece a 'true' y define el emisor.
-//            ValidateAudience = false, // Dejar en 'false' para desarrollo. En producción, establece a 'true' y define la audiencia.
-//            ValidateLifetime = true,
-//            ValidateIssuerSigningKey = true,
-//            IssuerSigningKey = new SymmetricSecurityKey(key)
-//        };
-//    });
-
-// JWT configuration
 builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
     .AddJwtBearer(options =>
     {
@@ -56,15 +38,12 @@ builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
         {
             OnAuthenticationFailed = context =>
             {
-                // Este código imprimirá el error exacto en la consola
                 Console.WriteLine($"Authentication Failed: {context.Exception.Message}");
                 return Task.CompletedTask;
             }
         };
-        // *** Fin del Diagnóstico ***
     });
 
-// Add services to the container.
 var configurationBuilder = builder.Configuration
     .SetBasePath(Directory.GetCurrentDirectory())
     .AddEnvironmentVariables()
@@ -72,9 +51,10 @@ var configurationBuilder = builder.Configuration
 var configuration = configurationBuilder.Build();
 
 builder.Services.AddControllers();
-// Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi();
 builder.Services.RegisterDatabase(configuration);
+builder.Services.RegisterRepositories();
+builder.Services.RegisterServices();
 
 builder.Services.AddSwaggerGen(options =>
 {
@@ -126,6 +106,7 @@ app.UseHttpsRedirection();
 app.UseRouting();
 app.UseCors("AllowAllPolicy");
 app.UseAuthentication();
+app.UseMiddleware<UserStatusMiddleware>();
 app.UseAuthorization();
 
 app.MapControllers();

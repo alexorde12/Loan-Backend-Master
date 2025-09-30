@@ -25,10 +25,6 @@ namespace Loan_Backend_API.Controllers
             {
                 status = UserStatuses.Active
             });
-
-            // to-do
-            // validate user status and validate valid token - middleware
-            // after valiudations return name, lastname, email
         }
     }
 }
