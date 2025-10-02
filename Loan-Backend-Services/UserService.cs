@@ -1,4 +1,4 @@
-﻿using Loan_Backend_DataAccess.Repositories.Interfaces;
+﻿using Loan_Backend_DataAccess.Repositories.Interfaces.Auth;
 using Loan_Backend_Services.Interfaces;
 
 namespace Loan_Backend_Services

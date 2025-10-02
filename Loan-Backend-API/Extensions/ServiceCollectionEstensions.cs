@@ -1,6 +1,6 @@
 ﻿using Loan_Backend_DataAccess;
 using Loan_Backend_DataAccess.Repositories;
-using Loan_Backend_DataAccess.Repositories.Interfaces;
+using Loan_Backend_DataAccess.Repositories.Interfaces.Auth;
 using Loan_Backend_Models.Commons;
 using Loan_Backend_Services;
 using Loan_Backend_Services.Interfaces;
@@ -15,6 +15,7 @@ namespace Loan_Backend_API.Extensions
         public static void RegisterRepositories(this IServiceCollection services)
         {
             services.AddTransient<IUserRepository, UserRepository>();
+            services.AddTransient<IRolRepository, RolRepository>();
         }
 
         public static void RegisterServices(this IServiceCollection services)
