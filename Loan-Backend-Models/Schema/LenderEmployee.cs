@@ -28,6 +28,8 @@ namespace Loan_Backend_Models.Schema
 
         public decimal TotalCashAvalaible { get; set; }
 
+        public decimal TotalProfitabiility { get; set; }
+
         public long Lender_Id { get; set; }
 
 

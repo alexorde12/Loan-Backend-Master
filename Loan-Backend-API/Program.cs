@@ -7,6 +7,12 @@ using System.Text;
 
 var builder = WebApplication.CreateBuilder(args);
 
+var configurationBuilder = builder.Configuration
+    .SetBasePath(Directory.GetCurrentDirectory())
+    .AddEnvironmentVariables()
+    .AddJsonFile($"appsettings.json", optional: true);
+var configuration = configurationBuilder.Build();
+
 builder.Services.AddCors(options =>
 {
     options.AddPolicy(name: "AllowAllPolicy",
@@ -19,7 +25,8 @@ builder.Services.AddCors(options =>
 });
 
 // Clave Secreta para firmar y validar tokens. Debe ser consistente con el generador de tokens.
-var key = Encoding.UTF8.GetBytes("EstaEsUnaClaveSuperSeguraDe32Bytes!");
+var secretKey = configuration["Authentication:SecretKey"]!;
+var key = Encoding.UTF8.GetBytes(secretKey);
 
 builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
     .AddJwtBearer(options =>
@@ -43,12 +50,6 @@ builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
             }
         };
     });
-
-var configurationBuilder = builder.Configuration
-    .SetBasePath(Directory.GetCurrentDirectory())
-    .AddEnvironmentVariables()
-    .AddJsonFile($"appsettings.json", optional: true);
-var configuration = configurationBuilder.Build();
 
 builder.Services.AddControllers();
 builder.Services.AddOpenApi();

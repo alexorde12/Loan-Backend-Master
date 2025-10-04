@@ -20,7 +20,7 @@ namespace Loan_Backend_DataAccess.Repositories
 
         public async Task<Rol?> GetById(long id)
         {
-            return await context.Roles.FirstOrDefaultAsync(r => r.Id == id);
+            return await context.Roles.FindAsync(id);
         }
 
         public async Task<Rol> Update(Rol rol)

@@ -14,10 +14,10 @@ namespace Loan_Backend_API.Controllers
 {
     [ApiController]
     [Route(SystemParameters.EndpointsPrefix)]
-    public class AuthController : ControllerBase
+    public class AuthController(IConfigurationRoot configuration) : ControllerBase
     {
         // NOTA IMPORTANTE: Esta clave DEBE ser IGUAL a la usada en Program.cs
-        private const string JwtSecretKey = "EstaEsUnaClaveSuperSeguraDe32Bytes!";
+        private string JwtSecretKey = configuration["Authentication:SecretKey"]!;
 
         // Almacenamiento simulado de Refresh Tokens (En producción: usar DB, ej. Firestore)
         private static readonly List<string> _refreshTokens = new List<string>();

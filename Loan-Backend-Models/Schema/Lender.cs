@@ -17,6 +17,6 @@ namespace Loan_Backend_Models.Schema
         public required string Phone { get; set; }
 
 
-        public IEnumerable<LoanCustomer>? LoanCustomer { get; set; }
+        public IEnumerable<LenderEmployee>? LenderEmployees { get; set; }
     }
 }
