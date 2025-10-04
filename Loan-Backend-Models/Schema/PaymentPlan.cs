@@ -13,6 +13,7 @@ namespace Loan_Backend_Models.Schema
         public long Document_Id { get; set; }
 
 
+        [ForeignKey("Document_Id")]
         public Document? Document { get; set; }
         public LoanCustomer? LoanCustomer { get; set; }
     }

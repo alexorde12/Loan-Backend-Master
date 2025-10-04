@@ -15,6 +15,7 @@ namespace Loan_Backend_Models.Schema
         public decimal AmountPaid { get; set; }
 
 
+        [ForeignKey("Loan_Id")]
         public Loan? Loan { get; set; }
         public Receipt? Receipt { get; set; }
     }
