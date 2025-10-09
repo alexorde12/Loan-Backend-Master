@@ -1,5 +1,5 @@
 ﻿using Loan_Backend_DataAccess.Repositories.Interfaces.Auth;
-using Loan_Backend_Services.Interfaces;
+using Loan_Backend_Services.Interfaces.Auth;
 
 namespace Loan_Backend_Services
 {

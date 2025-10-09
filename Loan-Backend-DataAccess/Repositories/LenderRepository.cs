@@ -18,5 +18,10 @@ namespace Loan_Backend_DataAccess.Repositories
             await context.SaveChangesAsync();
             return lender;
         }
+
+        public async Task<Lender?> GetById(long id)
+        {
+            return await context.Lenders.FindAsync(id);
+        }
     }
 }

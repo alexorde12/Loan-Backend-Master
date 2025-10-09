@@ -1,4 +1,4 @@
-﻿using Loan_Backend_Services.Interfaces;
+﻿using Loan_Backend_Services.Interfaces.Auth;
 using System.Security.Claims;
 
 namespace Loan_Backend_API.Middlewares

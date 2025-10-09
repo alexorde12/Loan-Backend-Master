@@ -16,6 +16,10 @@ namespace Loan_Backend_Models.Schema
 
         public int TermInMonths { get; set; }
 
+        public DateTime StartDate { get; set; }
+
+        public DateTime EndDate { get; set; }
+
 
         public IEnumerable<LoanCustomer>? LoanCustomers { get; set; }
         public IEnumerable<Payment>? Payments { get; set; }

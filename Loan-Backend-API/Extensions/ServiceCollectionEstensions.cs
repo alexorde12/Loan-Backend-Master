@@ -1,10 +1,14 @@
-﻿using Loan_Backend_DataAccess;
+﻿using FluentValidation;
+using Loan_Backend_API.Validators;
+using Loan_Backend_DataAccess;
 using Loan_Backend_DataAccess.Repositories;
 using Loan_Backend_DataAccess.Repositories.Interfaces;
 using Loan_Backend_DataAccess.Repositories.Interfaces.Auth;
 using Loan_Backend_Models.Commons;
+using Loan_Backend_Models.Dtos.Entities.Request;
 using Loan_Backend_Services;
 using Loan_Backend_Services.Interfaces;
+using Loan_Backend_Services.Interfaces.Auth;
 using Microsoft.EntityFrameworkCore;
 using System.Diagnostics.CodeAnalysis;
 
@@ -24,11 +28,21 @@ namespace Loan_Backend_API.Extensions
             services.AddTransient<IPaymentRepository, PaymentRepository>();
             services.AddTransient<IPaymentPlanRepository, PaymentPlanRepository>();
             services.AddTransient<IRecepitRepository, ReceiptRepository>();
+            services.AddTransient<ILoanCustomerRepository, LoanCustomerRepository>();
         }
 
         public static void RegisterServices(this IServiceCollection services)
         {
             services.AddTransient<IUserService, UserService>();
+            services.AddTransient<ILoanService, LoanService>();
+            services.AddTransient<ICustomerService, CustomerService>();
+            services.AddTransient<ILenderEmployeeService, LenderEmployeeService>();
+        }
+
+        public static void RegisterValidators(this IServiceCollection services)
+        {
+            services.AddTransient<IValidator<CustomerRequestDto>, CustomerRequestValidator>();
+            services.AddTransient<IValidator<EmployeeRequestDto>, EmployeeRequestValidator>();
         }
         public static void RegisterDatabase(this IServiceCollection services, IConfigurationRoot configuration)
         {

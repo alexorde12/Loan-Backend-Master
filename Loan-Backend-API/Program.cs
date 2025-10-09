@@ -56,6 +56,7 @@ builder.Services.AddOpenApi();
 builder.Services.RegisterDatabase(configuration);
 builder.Services.RegisterRepositories();
 builder.Services.RegisterServices();
+builder.Services.RegisterValidators();
 
 builder.Services.AddSwaggerGen(options =>
 {

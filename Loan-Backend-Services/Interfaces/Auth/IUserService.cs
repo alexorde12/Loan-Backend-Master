@@ -1,4 +1,4 @@
-﻿namespace Loan_Backend_Services.Interfaces
+﻿namespace Loan_Backend_Services.Interfaces.Auth
 {
     public interface IUserService
     {

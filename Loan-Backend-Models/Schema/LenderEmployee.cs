@@ -36,6 +36,6 @@ namespace Loan_Backend_Models.Schema
         [ForeignKey("Lender_Id")]
         public required Lender Lender { get; set; }
         public IEnumerable<LoanCustomer>? LoanCustomers { get; set; }
-        public required User User { get; set; }
+        public User? User { get; set; }
     }
 }

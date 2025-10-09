@@ -9,5 +9,7 @@
 
         public static readonly string PaymentReceiptType = "Payment";
         public static readonly string PaymentPlanReceiptType = "PaymentPlan";
+
+        public static readonly string DefaultUser = "System";
     }
 }

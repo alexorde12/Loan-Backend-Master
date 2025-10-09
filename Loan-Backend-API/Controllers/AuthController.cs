@@ -1,23 +1,19 @@
 ﻿using Loan_Backend_Models.Commons;
 using Loan_Backend_Models.Dtos;
-using Loan_Backend_Models.Enums;
-using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.IdentityModel.Tokens;
-using Swashbuckle.AspNetCore.Annotations;
 using System.IdentityModel.Tokens.Jwt;
 using System.Security.Claims;
-using System.Security.Cryptography;
 using System.Text;
 
 namespace Loan_Backend_API.Controllers
 {
     [ApiController]
     [Route(SystemParameters.EndpointsPrefix)]
-    public class AuthController(IConfigurationRoot configuration) : ControllerBase
+    public class AuthController(IConfiguration configuration) : ControllerBase
     {
         // NOTA IMPORTANTE: Esta clave DEBE ser IGUAL a la usada en Program.cs
-        private string JwtSecretKey = configuration["Authentication:SecretKey"]!;
+        private readonly string JwtSecretKey = configuration["Authentication:SecretKey"]!;
 
         // Almacenamiento simulado de Refresh Tokens (En producción: usar DB, ej. Firestore)
         private static readonly List<string> _refreshTokens = new List<string>();
@@ -26,13 +22,13 @@ namespace Loan_Backend_API.Controllers
         public IActionResult Login([FromBody] LoginRequestDto model)
         {
             // *** SIMULACIÓN DE VALIDACIÓN DE CREDENCIALES ***
-            if (model.Username != "testuser" || model.Password != "password")
+            if (model.Username != "Churumaju" || model.Password != "123456789")
             {
-                return Unauthorized(new { Message = "Credenciales inválidas." });
+                return Unauthorized(new { Message = "Invalid credentials." });
             }
 
             // 1. Credenciales válidas: Generar Access Token
-            var accessToken = GenerateJwtToken(model.Username, "Admin");
+            var accessToken = GenerateJwtToken(model.Username, "Superadmin");
 
             // 2. Generar Refresh Token (Larga vida)
             var refreshToken = GenerateRefreshToken();
@@ -44,7 +40,7 @@ namespace Loan_Backend_API.Controllers
             {
                 Token = accessToken,
                 RefreshToken = refreshToken, // Enviamos el refresh token al cliente
-                Message = "Login exitoso. Usa el Token para acceso y el RefreshToken para renovarlo."
+                Message = "Login succesfully. Use the token to access and RefreshToken to renew."
             });
         }
 
@@ -54,14 +50,14 @@ namespace Loan_Backend_API.Controllers
             // 1. Verificar si el Refresh Token existe y es válido
             if (!_refreshTokens.Contains(request.RefreshToken))
             {
-                return Unauthorized(new { Message = "Refresh Token inválido o expirado." });
+                return Unauthorized(new { Message = "Invalid or expired Refresh Token." });
             }
 
             // 2. Simulación de extracción de claims del token vencido (solo para obtener el usuario/rol)
             // En un caso real, necesitarías lógica para leer el token sin validación de expiración.
             // Para este ejemplo simple, asumimos que el usuario es siempre "testuser" y el rol "Admin"
-            var username = "testuser";
-            var role = "Admin";
+            var username = "Churumaju";
+            var role = "Superadmin";
 
             // 3. Remover el token antiguo (por seguridad, para que no pueda ser usado de nuevo)
             _refreshTokens.Remove(request.RefreshToken);
@@ -77,7 +73,7 @@ namespace Loan_Backend_API.Controllers
             {
                 Token = newAccessToken,
                 RefreshToken = newRefreshToken,
-                Message = "Token renovado exitosamente."
+                Message = "Token renewed sucesfully."
             });
         }
 

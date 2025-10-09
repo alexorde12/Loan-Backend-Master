@@ -12,7 +12,7 @@ namespace Loan_Backend_Models.Schema
         public long Customer_Id { get; set; }
         public long Loan_Id { get; set; }
         public long LenderEmployee_Id { get; set; }
-        public long PaymentPlan_Id { get; set; }
+        public long? PaymentPlan_Id { get; set; }
 
 
         [ForeignKey("Customer_Id")]
@@ -22,6 +22,6 @@ namespace Loan_Backend_Models.Schema
         [ForeignKey("LenderEmployee_Id")]
         public required LenderEmployee LenderEmployee { get; set; }
         [ForeignKey("PaymentPlan_Id")]
-        public required PaymentPlan PaymentPlan { get; set; }
+        public PaymentPlan? PaymentPlan { get; set; }
     }
 }
