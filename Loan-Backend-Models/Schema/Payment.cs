@@ -14,6 +14,10 @@ namespace Loan_Backend_Models.Schema
 
         public decimal AmountPaid { get; set; }
 
+        public decimal AmortizedCapital { get; set; }
+
+        public decimal InterestPaid { get; set; }
+
 
         [ForeignKey("Loan_Id")]
         public Loan? Loan { get; set; }

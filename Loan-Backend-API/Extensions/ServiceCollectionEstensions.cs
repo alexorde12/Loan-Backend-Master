@@ -37,12 +37,15 @@ namespace Loan_Backend_API.Extensions
             services.AddTransient<ILoanService, LoanService>();
             services.AddTransient<ICustomerService, CustomerService>();
             services.AddTransient<ILenderEmployeeService, LenderEmployeeService>();
+            services.AddTransient<IPaymentService, PaymentService>();
         }
 
         public static void RegisterValidators(this IServiceCollection services)
         {
             services.AddTransient<IValidator<CustomerRequestDto>, CustomerRequestValidator>();
             services.AddTransient<IValidator<EmployeeRequestDto>, EmployeeRequestValidator>();
+            services.AddTransient<IValidator<PaymentRequestDto>, PaymentRequestValidator>();
+            services.AddTransient<IValidator<LoanRequestDto>, LoanRequestValidator>();
         }
         public static void RegisterDatabase(this IServiceCollection services, IConfigurationRoot configuration)
         {

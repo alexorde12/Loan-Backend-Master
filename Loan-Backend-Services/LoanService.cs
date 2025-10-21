@@ -1,9 +1,7 @@
-﻿using Azure;
-using Loan_Backend_DataAccess.Mappers;
+﻿using Loan_Backend_DataAccess.Mappers;
 using Loan_Backend_DataAccess.Repositories.Interfaces;
 using Loan_Backend_Models.Dtos.Entities.Request;
 using Loan_Backend_Models.Dtos.Entities.Response;
-using Loan_Backend_Models.Schema;
 using Loan_Backend_Services.Interfaces;
 
 namespace Loan_Backend_Services

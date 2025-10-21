@@ -310,6 +310,9 @@ namespace Loan_Backend_DataAccess.Migrations
                     b.Property<decimal>("Amount")
                         .HasColumnType("decimal(65,30)");
 
+                    b.Property<decimal>("Balance")
+                        .HasColumnType("decimal(65,30)");
+
                     b.Property<DateTime>("CreatedDate")
                         .HasColumnType("datetime(6)");
 
@@ -319,6 +322,9 @@ namespace Loan_Backend_DataAccess.Migrations
 
                     b.Property<DateTime>("EndDate")
                         .HasColumnType("datetime(6)");
+
+                    b.Property<decimal>("Fee")
+                        .HasColumnType("decimal(65,30)");
 
                     b.Property<decimal>("Interest")
                         .HasColumnType("decimal(65,30)");
@@ -396,6 +402,9 @@ namespace Loan_Backend_DataAccess.Migrations
 
                     MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<long>("Id"));
 
+                    b.Property<decimal>("AmortizedCapital")
+                        .HasColumnType("decimal(65,30)");
+
                     b.Property<decimal>("AmountPaid")
                         .HasColumnType("decimal(65,30)");
 
@@ -405,6 +414,9 @@ namespace Loan_Backend_DataAccess.Migrations
                     b.Property<string>("CreatedUser")
                         .IsRequired()
                         .HasColumnType("longtext");
+
+                    b.Property<decimal>("InterestPaid")
+                        .HasColumnType("decimal(65,30)");
 
                     b.Property<long>("Loan_Id")
                         .HasColumnType("bigint");
@@ -634,8 +646,7 @@ namespace Loan_Backend_DataAccess.Migrations
                 {
                     b.Navigation("LoanCustomers");
 
-                    b.Navigation("User")
-                        .IsRequired();
+                    b.Navigation("User");
                 });
 
             modelBuilder.Entity("Loan_Backend_Models.Schema.Loan", b =>

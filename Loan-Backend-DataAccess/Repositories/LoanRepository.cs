@@ -13,6 +13,13 @@ namespace Loan_Backend_DataAccess.Repositories
             return loan;
         }
 
+        public async Task<Loan> Update(Loan loan)
+        {
+            context.Loans.Update(loan);
+            await context.SaveChangesAsync();
+            return loan;
+        }
+
         public async Task<IEnumerable<Loan>> GetAll()
         {
             return await context.Loans

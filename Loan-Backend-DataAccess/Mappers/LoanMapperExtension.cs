@@ -1,6 +1,7 @@
 ﻿using Loan_Backend_DataAccess.Helpers;
 using Loan_Backend_Models.Commons;
 using Loan_Backend_Models.Dtos.Entities.Request;
+using Loan_Backend_Models.Dtos.Transactions;
 using Loan_Backend_Models.Schema;
 
 namespace Loan_Backend_DataAccess.Mappers
@@ -42,6 +43,8 @@ namespace Loan_Backend_DataAccess.Mappers
                 TermInMonths = loanRequestDto.TermInMonths,
                 StartDate = loanRequestDto.StartDate,
                 EndDate = loanRequestDto.StartDate.AddMonths(loanRequestDto.TermInMonths),
+                Fee = LoanAuxiliarMethods.CalculateMonthlyFee(loanRequestDto.Amount, loanRequestDto.Interest, loanRequestDto.TermInMonths),
+                Balance = loanRequestDto.Amount,
                 CreatedDate = DateTime.Now,
                 CreatedUser = AuditHelper.DefineAuditUser(loanRequestDto.User!),
                 ModifiedDate = DateTime.Now,
