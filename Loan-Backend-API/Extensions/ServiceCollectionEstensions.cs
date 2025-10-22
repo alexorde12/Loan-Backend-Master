@@ -6,6 +6,8 @@ using Loan_Backend_DataAccess.Repositories.Interfaces;
 using Loan_Backend_DataAccess.Repositories.Interfaces.Auth;
 using Loan_Backend_Models.Commons;
 using Loan_Backend_Models.Dtos.Entities.Request;
+using Loan_Backend_Models.Schema;
+using Loan_Backend_Models.Schema.Auth;
 using Loan_Backend_Services;
 using Loan_Backend_Services.Interfaces;
 using Loan_Backend_Services.Interfaces.Auth;
@@ -29,6 +31,8 @@ namespace Loan_Backend_API.Extensions
             services.AddTransient<IPaymentPlanRepository, PaymentPlanRepository>();
             services.AddTransient<IRecepitRepository, ReceiptRepository>();
             services.AddTransient<ILoanCustomerRepository, LoanCustomerRepository>();
+            services.AddTransient<IDocumentRepository, DocumentRepository>();
+            services.AddTransient<ILoanDocumentRepository, LoanDocumentRepository>();
         }
 
         public static void RegisterServices(this IServiceCollection services)
@@ -62,6 +66,164 @@ namespace Loan_Backend_API.Extensions
                 {
                     var connectionString = configuration.GetConnectionString(SystemParameters.DatabaseMySqlConnectionstring);
                     options.UseMySql(connectionString, ServerVersion.AutoDetect(connectionString));
+
+                    options.UseSeeding((context, serviceProvider) =>
+                    {
+                        var dbContext = (LoanAppContext)context;
+
+                        if (dbContext.Lenders.Any())
+                            return;
+
+                        dbContext.Lenders.Add(
+                            new Lender
+                            {
+                                Id = 1,
+                                RepresentativeName = "Principal Lender",
+                                Phone = "987654321",
+                                CreatedDate = DateTime.Now,
+                                CreatedUser = SystemParameters.DefaultUser,
+                                ModifiedDate = DateTime.Now,
+                                ModifiedUser = SystemParameters.DefaultUser
+                            }
+                        );
+
+
+                        if (dbContext.Roles.Any())
+                            return;
+
+                        dbContext.Roles.Add(
+                            new Role
+                            {
+                                Id = 1,
+                                Name = "Super",
+                                Lastname = "Admin",
+                                CreatedDate = DateTime.Now,
+                                CreatedUser = SystemParameters.DefaultUser,
+                                ModifiedDate = DateTime.Now,
+                                ModifiedUser = SystemParameters.DefaultUser
+                            }
+                        );
+
+
+                        if (dbContext.LenderEmployees.Any())
+                            return;
+
+                        dbContext.LenderEmployees.Add(
+                            new LenderEmployee
+                            {
+                                Id = 1,
+                                Name = "Jhon",
+                                Lastname = "Doe",
+                                Address = "123 Main St",
+                                Phone = "555-1234",
+                                Email = "jdoe@domain.com",
+                                TotalCashAvalaible = 1000000,
+                                TotalProfitabiility = 0,
+                                LenderId = 1,
+                                CreatedDate = DateTime.Now,
+                                CreatedUser = SystemParameters.DefaultUser,
+                                ModifiedDate = DateTime.Now,
+                                ModifiedUser = SystemParameters.DefaultUser
+                            }
+                        );
+
+
+                        if (dbContext.Users.Any())
+                            return;
+
+                        dbContext.Users.Add(
+                            new User
+                            {
+                                Id = 1,
+                                Username = "Churumaju",
+                                Password = "123456789",
+                                Status = "Active",
+                                RolId = 1,
+                                LenderEmployeeId = 1,
+                                CreatedDate = DateTime.Now,
+                                CreatedUser = SystemParameters.DefaultUser,
+                                ModifiedDate = DateTime.Now,
+                                ModifiedUser = SystemParameters.DefaultUser
+                            }
+                        );
+
+                        dbContext.SaveChanges();
+                    });
+
+                    options.UseAsyncSeeding(async (context, serviceProvider, cancellationToken) =>
+                    {
+                        var dbContext = (LoanAppContext)context;
+
+                        if (await dbContext.Lenders.AnyAsync(cancellationToken))
+                            return;
+
+                        await dbContext.Lenders.AddAsync(new Lender
+                        {
+                            Id = 1,
+                            RepresentativeName = "Principal Lender",
+                            Phone = "987654321",
+                            CreatedDate = DateTime.Now,
+                            CreatedUser = SystemParameters.DefaultUser,
+                            ModifiedDate = DateTime.Now,
+                            ModifiedUser = SystemParameters.DefaultUser
+                        }, cancellationToken);
+
+
+                        if (await dbContext.Roles.AnyAsync(cancellationToken))
+                            return;
+
+                        await dbContext.Roles.AddAsync(new Role
+                        {
+                            Id = 1,
+                            Name = "Super",
+                            Lastname = "Admin",
+                            CreatedDate = DateTime.Now,
+                            CreatedUser = SystemParameters.DefaultUser,
+                            ModifiedDate = DateTime.Now,
+                            ModifiedUser = SystemParameters.DefaultUser
+                        }, cancellationToken);
+
+
+                        if (await dbContext.LenderEmployees.AnyAsync(cancellationToken))
+                            return;
+
+                        await dbContext.LenderEmployees.AddAsync(new LenderEmployee
+                        {
+                            Id = 1,
+                            Name = "Jhon",
+                            Lastname = "Doe",
+                            Address = "123 Main St",
+                            Phone = "555-1234",
+                            Email = "jdoe@domain.com",
+                            TotalCashAvalaible = 1000000,
+                            TotalProfitabiility = 0,
+                            LenderId = 1,
+                            CreatedDate = DateTime.Now,
+                            CreatedUser = SystemParameters.DefaultUser,
+                            ModifiedDate = DateTime.Now,
+                            ModifiedUser = SystemParameters.DefaultUser
+                        }, cancellationToken);
+
+
+                        if (await dbContext.Users.AnyAsync(cancellationToken))
+                            return;
+
+                        await dbContext.Users.AddAsync(new User
+                        {
+                            Id = 1,
+                            Username = "Churumaju",
+                            Password = "123456789",
+                            Status = "Active",
+                            RolId = 1,
+                            LenderEmployeeId = 1,
+                            CreatedDate = DateTime.Now,
+                            CreatedUser = SystemParameters.DefaultUser,
+                            ModifiedDate = DateTime.Now,
+                            ModifiedUser = SystemParameters.DefaultUser
+                        }, cancellationToken);
+
+                        await dbContext.SaveChangesAsync(cancellationToken);
+                    });
                 });
             }
         }

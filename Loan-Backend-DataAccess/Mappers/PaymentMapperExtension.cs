@@ -27,7 +27,7 @@ namespace Loan_Backend_DataAccess.Mappers
 
             return new Payment
             {
-                Loan_Id = loan.Id,
+                LoanId = loan.Id,
                 AmountPaid = paymentTransactionResultDto.AmortizedCapital + paymentTransactionResultDto.InterestPaid,
                 AmortizedCapital = paymentTransactionResultDto.AmortizedCapital,
                 InterestPaid = paymentTransactionResultDto.InterestPaid,

@@ -45,7 +45,7 @@ namespace Loan_Backend_DataAccess.Migrations
                 .Annotation("MySql:CharSet", "utf8mb4");
 
             migrationBuilder.CreateTable(
-                name: "Documents",
+                name: "Files",
                 columns: table => new
                 {
                     Id = table.Column<long>(type: "bigint", nullable: false)
@@ -63,7 +63,7 @@ namespace Loan_Backend_DataAccess.Migrations
                 },
                 constraints: table =>
                 {
-                    table.PrimaryKey("PK_Documents", x => x.Id);
+                    table.PrimaryKey("PK_Files", x => x.Id);
                 })
                 .Annotation("MySql:CharSet", "utf8mb4");
 
@@ -99,6 +99,10 @@ namespace Loan_Backend_DataAccess.Migrations
                     Amount = table.Column<decimal>(type: "decimal(65,30)", nullable: false),
                     Interest = table.Column<decimal>(type: "decimal(65,30)", nullable: false),
                     TermInMonths = table.Column<int>(type: "int", nullable: false),
+                    Fee = table.Column<decimal>(type: "decimal(65,30)", nullable: false),
+                    Balance = table.Column<decimal>(type: "decimal(65,30)", nullable: false),
+                    StartDate = table.Column<DateTime>(type: "datetime(6)", nullable: false),
+                    EndDate = table.Column<DateTime>(type: "datetime(6)", nullable: false),
                     CreatedDate = table.Column<DateTime>(type: "datetime(6)", nullable: false),
                     CreatedUser = table.Column<string>(type: "longtext", nullable: false)
                         .Annotation("MySql:CharSet", "utf8mb4"),
@@ -136,32 +140,6 @@ namespace Loan_Backend_DataAccess.Migrations
                 .Annotation("MySql:CharSet", "utf8mb4");
 
             migrationBuilder.CreateTable(
-                name: "PaymentPlans",
-                columns: table => new
-                {
-                    Id = table.Column<long>(type: "bigint", nullable: false)
-                        .Annotation("MySql:ValueGenerationStrategy", MySqlValueGenerationStrategy.IdentityColumn),
-                    Document_Id = table.Column<long>(type: "bigint", nullable: false),
-                    CreatedDate = table.Column<DateTime>(type: "datetime(6)", nullable: false),
-                    CreatedUser = table.Column<string>(type: "longtext", nullable: false)
-                        .Annotation("MySql:CharSet", "utf8mb4"),
-                    ModifiedDate = table.Column<DateTime>(type: "datetime(6)", nullable: false),
-                    ModifiedUser = table.Column<string>(type: "longtext", nullable: false)
-                        .Annotation("MySql:CharSet", "utf8mb4")
-                },
-                constraints: table =>
-                {
-                    table.PrimaryKey("PK_PaymentPlans", x => x.Id);
-                    table.ForeignKey(
-                        name: "FK_PaymentPlans_Documents_Document_Id",
-                        column: x => x.Document_Id,
-                        principalTable: "Documents",
-                        principalColumn: "Id",
-                        onDelete: ReferentialAction.Cascade);
-                })
-                .Annotation("MySql:CharSet", "utf8mb4");
-
-            migrationBuilder.CreateTable(
                 name: "LenderEmployees",
                 columns: table => new
                 {
@@ -179,7 +157,7 @@ namespace Loan_Backend_DataAccess.Migrations
                         .Annotation("MySql:CharSet", "utf8mb4"),
                     TotalCashAvalaible = table.Column<decimal>(type: "decimal(65,30)", nullable: false),
                     TotalProfitabiility = table.Column<decimal>(type: "decimal(65,30)", nullable: false),
-                    Lender_Id = table.Column<long>(type: "bigint", nullable: false),
+                    LenderId = table.Column<long>(type: "bigint", nullable: false),
                     CreatedDate = table.Column<DateTime>(type: "datetime(6)", nullable: false),
                     CreatedUser = table.Column<string>(type: "longtext", nullable: false)
                         .Annotation("MySql:CharSet", "utf8mb4"),
@@ -191,9 +169,59 @@ namespace Loan_Backend_DataAccess.Migrations
                 {
                     table.PrimaryKey("PK_LenderEmployees", x => x.Id);
                     table.ForeignKey(
-                        name: "FK_LenderEmployees_Lenders_Lender_Id",
-                        column: x => x.Lender_Id,
+                        name: "FK_LenderEmployees_Lenders_LenderId",
+                        column: x => x.LenderId,
                         principalTable: "Lenders",
+                        principalColumn: "Id",
+                        onDelete: ReferentialAction.Cascade);
+                })
+                .Annotation("MySql:CharSet", "utf8mb4");
+
+            migrationBuilder.CreateTable(
+                name: "Documents",
+                columns: table => new
+                {
+                    Id = table.Column<long>(type: "bigint", nullable: false)
+                        .Annotation("MySql:ValueGenerationStrategy", MySqlValueGenerationStrategy.IdentityColumn),
+                    Name = table.Column<string>(type: "longtext", nullable: false)
+                        .Annotation("MySql:CharSet", "utf8mb4"),
+                    IsActive = table.Column<bool>(type: "tinyint(1)", nullable: false),
+                    LoanId = table.Column<long>(type: "bigint", nullable: true),
+                    CreatedDate = table.Column<DateTime>(type: "datetime(6)", nullable: false),
+                    CreatedUser = table.Column<string>(type: "longtext", nullable: false)
+                        .Annotation("MySql:CharSet", "utf8mb4"),
+                    ModifiedDate = table.Column<DateTime>(type: "datetime(6)", nullable: false),
+                    ModifiedUser = table.Column<string>(type: "longtext", nullable: false)
+                        .Annotation("MySql:CharSet", "utf8mb4")
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_Documents", x => x.Id);
+                    table.ForeignKey(
+                        name: "FK_Documents_Loans_LoanId",
+                        column: x => x.LoanId,
+                        principalTable: "Loans",
+                        principalColumn: "Id");
+                })
+                .Annotation("MySql:CharSet", "utf8mb4");
+
+            migrationBuilder.CreateTable(
+                name: "LoanDocuments",
+                columns: table => new
+                {
+                    Id = table.Column<long>(type: "bigint", nullable: false)
+                        .Annotation("MySql:ValueGenerationStrategy", MySqlValueGenerationStrategy.IdentityColumn),
+                    Name = table.Column<string>(type: "longtext", nullable: false)
+                        .Annotation("MySql:CharSet", "utf8mb4"),
+                    LoanId = table.Column<long>(type: "bigint", nullable: false)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_LoanDocuments", x => x.Id);
+                    table.ForeignKey(
+                        name: "FK_LoanDocuments_Loans_LoanId",
+                        column: x => x.LoanId,
+                        principalTable: "Loans",
                         principalColumn: "Id",
                         onDelete: ReferentialAction.Cascade);
                 })
@@ -205,8 +233,10 @@ namespace Loan_Backend_DataAccess.Migrations
                 {
                     Id = table.Column<long>(type: "bigint", nullable: false)
                         .Annotation("MySql:ValueGenerationStrategy", MySqlValueGenerationStrategy.IdentityColumn),
-                    Loan_Id = table.Column<long>(type: "bigint", nullable: false),
+                    LoanId = table.Column<long>(type: "bigint", nullable: false),
                     AmountPaid = table.Column<decimal>(type: "decimal(65,30)", nullable: false),
+                    AmortizedCapital = table.Column<decimal>(type: "decimal(65,30)", nullable: false),
+                    InterestPaid = table.Column<decimal>(type: "decimal(65,30)", nullable: false),
                     CreatedDate = table.Column<DateTime>(type: "datetime(6)", nullable: false),
                     CreatedUser = table.Column<string>(type: "longtext", nullable: false)
                         .Annotation("MySql:CharSet", "utf8mb4"),
@@ -218,56 +248,9 @@ namespace Loan_Backend_DataAccess.Migrations
                 {
                     table.PrimaryKey("PK_Payments", x => x.Id);
                     table.ForeignKey(
-                        name: "FK_Payments_Loans_Loan_Id",
-                        column: x => x.Loan_Id,
+                        name: "FK_Payments_Loans_LoanId",
+                        column: x => x.LoanId,
                         principalTable: "Loans",
-                        principalColumn: "Id",
-                        onDelete: ReferentialAction.Cascade);
-                })
-                .Annotation("MySql:CharSet", "utf8mb4");
-
-            migrationBuilder.CreateTable(
-                name: "LoanCustomers",
-                columns: table => new
-                {
-                    Id = table.Column<long>(type: "bigint", nullable: false)
-                        .Annotation("MySql:ValueGenerationStrategy", MySqlValueGenerationStrategy.IdentityColumn),
-                    Customer_Id = table.Column<long>(type: "bigint", nullable: false),
-                    Loan_Id = table.Column<long>(type: "bigint", nullable: false),
-                    LenderEmployee_Id = table.Column<long>(type: "bigint", nullable: false),
-                    PaymentPlan_Id = table.Column<long>(type: "bigint", nullable: false),
-                    CreatedDate = table.Column<DateTime>(type: "datetime(6)", nullable: false),
-                    CreatedUser = table.Column<string>(type: "longtext", nullable: false)
-                        .Annotation("MySql:CharSet", "utf8mb4"),
-                    ModifiedDate = table.Column<DateTime>(type: "datetime(6)", nullable: false),
-                    ModifiedUser = table.Column<string>(type: "longtext", nullable: false)
-                        .Annotation("MySql:CharSet", "utf8mb4")
-                },
-                constraints: table =>
-                {
-                    table.PrimaryKey("PK_LoanCustomers", x => x.Id);
-                    table.ForeignKey(
-                        name: "FK_LoanCustomers_Customers_Customer_Id",
-                        column: x => x.Customer_Id,
-                        principalTable: "Customers",
-                        principalColumn: "Id",
-                        onDelete: ReferentialAction.Cascade);
-                    table.ForeignKey(
-                        name: "FK_LoanCustomers_LenderEmployees_LenderEmployee_Id",
-                        column: x => x.LenderEmployee_Id,
-                        principalTable: "LenderEmployees",
-                        principalColumn: "Id",
-                        onDelete: ReferentialAction.Cascade);
-                    table.ForeignKey(
-                        name: "FK_LoanCustomers_Loans_Loan_Id",
-                        column: x => x.Loan_Id,
-                        principalTable: "Loans",
-                        principalColumn: "Id",
-                        onDelete: ReferentialAction.Cascade);
-                    table.ForeignKey(
-                        name: "FK_LoanCustomers_PaymentPlans_PaymentPlan_Id",
-                        column: x => x.PaymentPlan_Id,
-                        principalTable: "PaymentPlans",
                         principalColumn: "Id",
                         onDelete: ReferentialAction.Cascade);
                 })
@@ -285,8 +268,8 @@ namespace Loan_Backend_DataAccess.Migrations
                         .Annotation("MySql:CharSet", "utf8mb4"),
                     Status = table.Column<string>(type: "varchar(10)", maxLength: 10, nullable: false)
                         .Annotation("MySql:CharSet", "utf8mb4"),
-                    Rol_Id = table.Column<long>(type: "bigint", nullable: false),
-                    LenderEmployee_Id = table.Column<long>(type: "bigint", nullable: false),
+                    RolId = table.Column<long>(type: "bigint", nullable: false),
+                    LenderEmployeeId = table.Column<long>(type: "bigint", nullable: false),
                     CreatedDate = table.Column<DateTime>(type: "datetime(6)", nullable: false),
                     CreatedUser = table.Column<string>(type: "longtext", nullable: false)
                         .Annotation("MySql:CharSet", "utf8mb4"),
@@ -298,14 +281,14 @@ namespace Loan_Backend_DataAccess.Migrations
                 {
                     table.PrimaryKey("PK_Users", x => x.Id);
                     table.ForeignKey(
-                        name: "FK_Users_LenderEmployees_LenderEmployee_Id",
-                        column: x => x.LenderEmployee_Id,
+                        name: "FK_Users_LenderEmployees_LenderEmployeeId",
+                        column: x => x.LenderEmployeeId,
                         principalTable: "LenderEmployees",
                         principalColumn: "Id",
                         onDelete: ReferentialAction.Cascade);
                     table.ForeignKey(
-                        name: "FK_Users_Roles_Rol_Id",
-                        column: x => x.Rol_Id,
+                        name: "FK_Users_Roles_RolId",
+                        column: x => x.RolId,
                         principalTable: "Roles",
                         principalColumn: "Id",
                         onDelete: ReferentialAction.Cascade);
@@ -318,8 +301,12 @@ namespace Loan_Backend_DataAccess.Migrations
                 {
                     Id = table.Column<long>(type: "bigint", nullable: false)
                         .Annotation("MySql:ValueGenerationStrategy", MySqlValueGenerationStrategy.IdentityColumn),
-                    Payment_Id = table.Column<long>(type: "bigint", nullable: false),
-                    Documen_Id = table.Column<long>(type: "bigint", nullable: false),
+                    PaymentId = table.Column<long>(type: "bigint", nullable: false),
+                    LoanId = table.Column<long>(type: "bigint", nullable: false),
+                    Customer = table.Column<string>(type: "longtext", nullable: false)
+                        .Annotation("MySql:CharSet", "utf8mb4"),
+                    FileId = table.Column<long>(type: "bigint", nullable: true),
+                    DocumenId = table.Column<long>(type: "bigint", nullable: true),
                     CreatedDate = table.Column<DateTime>(type: "datetime(6)", nullable: false),
                     CreatedUser = table.Column<string>(type: "longtext", nullable: false)
                         .Annotation("MySql:CharSet", "utf8mb4"),
@@ -331,86 +318,202 @@ namespace Loan_Backend_DataAccess.Migrations
                 {
                     table.PrimaryKey("PK_Receipts", x => x.Id);
                     table.ForeignKey(
-                        name: "FK_Receipts_Documents_Documen_Id",
-                        column: x => x.Documen_Id,
-                        principalTable: "Documents",
-                        principalColumn: "Id",
-                        onDelete: ReferentialAction.Cascade);
+                        name: "FK_Receipts_Files_DocumenId",
+                        column: x => x.DocumenId,
+                        principalTable: "Files",
+                        principalColumn: "Id");
                     table.ForeignKey(
-                        name: "FK_Receipts_Payments_Payment_Id",
-                        column: x => x.Payment_Id,
+                        name: "FK_Receipts_Payments_PaymentId",
+                        column: x => x.PaymentId,
                         principalTable: "Payments",
                         principalColumn: "Id",
                         onDelete: ReferentialAction.Cascade);
                 })
                 .Annotation("MySql:CharSet", "utf8mb4");
 
+            migrationBuilder.CreateTable(
+                name: "LoanCustomers",
+                columns: table => new
+                {
+                    Id = table.Column<long>(type: "bigint", nullable: false)
+                        .Annotation("MySql:ValueGenerationStrategy", MySqlValueGenerationStrategy.IdentityColumn),
+                    CustomerId = table.Column<long>(type: "bigint", nullable: false),
+                    LoanId = table.Column<long>(type: "bigint", nullable: false),
+                    LenderEmployeeId = table.Column<long>(type: "bigint", nullable: false),
+                    PaymentPlanId = table.Column<long>(type: "bigint", nullable: true),
+                    CreatedDate = table.Column<DateTime>(type: "datetime(6)", nullable: false),
+                    CreatedUser = table.Column<string>(type: "longtext", nullable: false)
+                        .Annotation("MySql:CharSet", "utf8mb4"),
+                    ModifiedDate = table.Column<DateTime>(type: "datetime(6)", nullable: false),
+                    ModifiedUser = table.Column<string>(type: "longtext", nullable: false)
+                        .Annotation("MySql:CharSet", "utf8mb4")
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_LoanCustomers", x => x.Id);
+                    table.ForeignKey(
+                        name: "FK_LoanCustomers_Customers_CustomerId",
+                        column: x => x.CustomerId,
+                        principalTable: "Customers",
+                        principalColumn: "Id",
+                        onDelete: ReferentialAction.Cascade);
+                    table.ForeignKey(
+                        name: "FK_LoanCustomers_LenderEmployees_LenderEmployeeId",
+                        column: x => x.LenderEmployeeId,
+                        principalTable: "LenderEmployees",
+                        principalColumn: "Id",
+                        onDelete: ReferentialAction.Cascade);
+                    table.ForeignKey(
+                        name: "FK_LoanCustomers_Loans_LoanId",
+                        column: x => x.LoanId,
+                        principalTable: "Loans",
+                        principalColumn: "Id",
+                        onDelete: ReferentialAction.Cascade);
+                })
+                .Annotation("MySql:CharSet", "utf8mb4");
+
+            migrationBuilder.CreateTable(
+                name: "PaymentPlans",
+                columns: table => new
+                {
+                    Id = table.Column<long>(type: "bigint", nullable: false)
+                        .Annotation("MySql:ValueGenerationStrategy", MySqlValueGenerationStrategy.IdentityColumn),
+                    FileId = table.Column<long>(type: "bigint", nullable: false),
+                    LoanCustomerId = table.Column<long>(type: "bigint", nullable: true),
+                    CreatedDate = table.Column<DateTime>(type: "datetime(6)", nullable: false),
+                    CreatedUser = table.Column<string>(type: "longtext", nullable: false)
+                        .Annotation("MySql:CharSet", "utf8mb4"),
+                    ModifiedDate = table.Column<DateTime>(type: "datetime(6)", nullable: false),
+                    ModifiedUser = table.Column<string>(type: "longtext", nullable: false)
+                        .Annotation("MySql:CharSet", "utf8mb4")
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_PaymentPlans", x => x.Id);
+                    table.ForeignKey(
+                        name: "FK_PaymentPlans_Files_FileId",
+                        column: x => x.FileId,
+                        principalTable: "Files",
+                        principalColumn: "Id",
+                        onDelete: ReferentialAction.Cascade);
+                    table.ForeignKey(
+                        name: "FK_PaymentPlans_LoanCustomers_LoanCustomerId",
+                        column: x => x.LoanCustomerId,
+                        principalTable: "LoanCustomers",
+                        principalColumn: "Id");
+                })
+                .Annotation("MySql:CharSet", "utf8mb4");
+
             migrationBuilder.CreateIndex(
-                name: "IX_LenderEmployees_Lender_Id",
+                name: "IX_Documents_LoanId",
+                table: "Documents",
+                column: "LoanId");
+
+            migrationBuilder.CreateIndex(
+                name: "IX_LenderEmployees_LenderId",
                 table: "LenderEmployees",
-                column: "Lender_Id");
+                column: "LenderId");
 
             migrationBuilder.CreateIndex(
-                name: "IX_LoanCustomers_Customer_Id",
+                name: "IX_LoanCustomers_CustomerId",
                 table: "LoanCustomers",
-                column: "Customer_Id");
+                column: "CustomerId");
 
             migrationBuilder.CreateIndex(
-                name: "IX_LoanCustomers_LenderEmployee_Id",
+                name: "IX_LoanCustomers_LenderEmployeeId",
                 table: "LoanCustomers",
-                column: "LenderEmployee_Id");
+                column: "LenderEmployeeId");
 
             migrationBuilder.CreateIndex(
-                name: "IX_LoanCustomers_Loan_Id",
+                name: "IX_LoanCustomers_LoanId",
                 table: "LoanCustomers",
-                column: "Loan_Id");
+                column: "LoanId");
 
             migrationBuilder.CreateIndex(
-                name: "IX_LoanCustomers_PaymentPlan_Id",
+                name: "IX_LoanCustomers_PaymentPlanId",
                 table: "LoanCustomers",
-                column: "PaymentPlan_Id",
-                unique: true);
+                column: "PaymentPlanId");
 
             migrationBuilder.CreateIndex(
-                name: "IX_PaymentPlans_Document_Id",
+                name: "IX_LoanDocuments_LoanId",
+                table: "LoanDocuments",
+                column: "LoanId");
+
+            migrationBuilder.CreateIndex(
+                name: "IX_PaymentPlans_FileId",
                 table: "PaymentPlans",
-                column: "Document_Id");
+                column: "FileId");
 
             migrationBuilder.CreateIndex(
-                name: "IX_Payments_Loan_Id",
+                name: "IX_PaymentPlans_LoanCustomerId",
+                table: "PaymentPlans",
+                column: "LoanCustomerId");
+
+            migrationBuilder.CreateIndex(
+                name: "IX_Payments_LoanId",
                 table: "Payments",
-                column: "Loan_Id");
+                column: "LoanId");
 
             migrationBuilder.CreateIndex(
-                name: "IX_Receipts_Documen_Id",
+                name: "IX_Receipts_DocumenId",
                 table: "Receipts",
-                column: "Documen_Id",
+                column: "DocumenId",
                 unique: true);
 
             migrationBuilder.CreateIndex(
-                name: "IX_Receipts_Payment_Id",
+                name: "IX_Receipts_PaymentId",
                 table: "Receipts",
-                column: "Payment_Id",
+                column: "PaymentId",
                 unique: true);
 
             migrationBuilder.CreateIndex(
-                name: "IX_Users_LenderEmployee_Id",
+                name: "IX_Users_LenderEmployeeId",
                 table: "Users",
-                column: "LenderEmployee_Id",
+                column: "LenderEmployeeId",
                 unique: true);
 
             migrationBuilder.CreateIndex(
-                name: "IX_Users_Rol_Id",
+                name: "IX_Users_RolId",
                 table: "Users",
-                column: "Rol_Id",
+                column: "RolId",
                 unique: true);
+
+            migrationBuilder.AddForeignKey(
+                name: "FK_LoanCustomers_PaymentPlans_PaymentPlanId",
+                table: "LoanCustomers",
+                column: "PaymentPlanId",
+                principalTable: "PaymentPlans",
+                principalColumn: "Id");
         }
 
         /// <inheritdoc />
         protected override void Down(MigrationBuilder migrationBuilder)
         {
+            migrationBuilder.DropForeignKey(
+                name: "FK_LoanCustomers_Loans_LoanId",
+                table: "LoanCustomers");
+
+            migrationBuilder.DropForeignKey(
+                name: "FK_LenderEmployees_Lenders_LenderId",
+                table: "LenderEmployees");
+
+            migrationBuilder.DropForeignKey(
+                name: "FK_LoanCustomers_Customers_CustomerId",
+                table: "LoanCustomers");
+
+            migrationBuilder.DropForeignKey(
+                name: "FK_LoanCustomers_LenderEmployees_LenderEmployeeId",
+                table: "LoanCustomers");
+
+            migrationBuilder.DropForeignKey(
+                name: "FK_LoanCustomers_PaymentPlans_PaymentPlanId",
+                table: "LoanCustomers");
+
             migrationBuilder.DropTable(
-                name: "LoanCustomers");
+                name: "Documents");
+
+            migrationBuilder.DropTable(
+                name: "LoanDocuments");
 
             migrationBuilder.DropTable(
                 name: "Receipts");
@@ -419,28 +522,31 @@ namespace Loan_Backend_DataAccess.Migrations
                 name: "Users");
 
             migrationBuilder.DropTable(
-                name: "Customers");
-
-            migrationBuilder.DropTable(
-                name: "PaymentPlans");
-
-            migrationBuilder.DropTable(
                 name: "Payments");
 
             migrationBuilder.DropTable(
-                name: "LenderEmployees");
-
-            migrationBuilder.DropTable(
                 name: "Roles");
-
-            migrationBuilder.DropTable(
-                name: "Documents");
 
             migrationBuilder.DropTable(
                 name: "Loans");
 
             migrationBuilder.DropTable(
                 name: "Lenders");
+
+            migrationBuilder.DropTable(
+                name: "Customers");
+
+            migrationBuilder.DropTable(
+                name: "LenderEmployees");
+
+            migrationBuilder.DropTable(
+                name: "PaymentPlans");
+
+            migrationBuilder.DropTable(
+                name: "Files");
+
+            migrationBuilder.DropTable(
+                name: "LoanCustomers");
         }
     }
 }

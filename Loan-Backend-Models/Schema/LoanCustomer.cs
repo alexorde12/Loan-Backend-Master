@@ -9,19 +9,19 @@ namespace Loan_Backend_Models.Schema
         [Key]
         [DatabaseGenerated(DatabaseGeneratedOption.Identity)]
         public long Id { get; set; }
-        public long Customer_Id { get; set; }
-        public long Loan_Id { get; set; }
-        public long LenderEmployee_Id { get; set; }
-        public long? PaymentPlan_Id { get; set; }
+        public long CustomerId { get; set; }
+        public long LoanId { get; set; }
+        public long LenderEmployeeId { get; set; }
+        public long? PaymentPlanId { get; set; }
 
 
-        [ForeignKey("Customer_Id")]
+        [ForeignKey("CustomerId")]
         public required Customer Customer { get; set; }
-        [ForeignKey("Loan_Id")]
+        [ForeignKey("LoanId")]
         public required Loan Loan { get; set; }
-        [ForeignKey("LenderEmployee_Id")]
+        [ForeignKey("LenderEmployeeId")]
         public required LenderEmployee LenderEmployee { get; set; }
-        [ForeignKey("PaymentPlan_Id")]
+        [ForeignKey("PaymentPlanId")]
         public PaymentPlan? PaymentPlan { get; set; }
     }
 }

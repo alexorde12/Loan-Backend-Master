@@ -18,9 +18,9 @@ namespace Loan_Backend_DataAccess.Mappers
 
             return new LoanCustomer
             {
-                Customer_Id = loanRequestDto.CustomerId,
-                Loan_Id = loan.Id,
-                LenderEmployee_Id = loanRequestDto.EmployeeId,
+                CustomerId = loanRequestDto.CustomerId,
+                LoanId = loan.Id,
+                LenderEmployeeId = loanRequestDto.EmployeeId,
                 Customer = customer,
                 Loan = loan,
                 LenderEmployee = employee,

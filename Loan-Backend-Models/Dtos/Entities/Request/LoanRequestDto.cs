@@ -1,4 +1,4 @@
-﻿using System.ComponentModel.DataAnnotations;
+﻿using Loan_Backend_Models.Dtos.Transactions;
 
 namespace Loan_Backend_Models.Dtos.Entities.Request
 {
@@ -19,5 +19,7 @@ namespace Loan_Backend_Models.Dtos.Entities.Request
         public long EmployeeId { get; set; }
 
         public string? User { get; set; }
+
+        public IEnumerable<DocumentDto>? Documents { get; set; }
     }
 }

@@ -12,7 +12,7 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace Loan_Backend_DataAccess.Migrations
 {
     [DbContext(typeof(LoanAppContext))]
-    [Migration("20251004223655_InitialMigration")]
+    [Migration("20251022172345_InitialMigration")]
     partial class InitialMigration
     {
         /// <inheritdoc />
@@ -25,7 +25,7 @@ namespace Loan_Backend_DataAccess.Migrations
 
             MySqlModelBuilderExtensions.AutoIncrementColumns(modelBuilder);
 
-            modelBuilder.Entity("Loan_Backend_Models.Schema.Auth.Rol", b =>
+            modelBuilder.Entity("Loan_Backend_Models.Schema.Auth.Role", b =>
                 {
                     b.Property<long>("Id")
                         .ValueGeneratedOnAdd()
@@ -77,7 +77,7 @@ namespace Loan_Backend_DataAccess.Migrations
                         .IsRequired()
                         .HasColumnType("longtext");
 
-                    b.Property<long>("LenderEmployee_Id")
+                    b.Property<long>("LenderEmployeeId")
                         .HasColumnType("bigint");
 
                     b.Property<DateTime>("ModifiedDate")
@@ -92,7 +92,7 @@ namespace Loan_Backend_DataAccess.Migrations
                         .HasMaxLength(50)
                         .HasColumnType("varchar(50)");
 
-                    b.Property<long>("Rol_Id")
+                    b.Property<long>("RolId")
                         .HasColumnType("bigint");
 
                     b.Property<string>("Status")
@@ -107,10 +107,10 @@ namespace Loan_Backend_DataAccess.Migrations
 
                     b.HasKey("Id");
 
-                    b.HasIndex("LenderEmployee_Id")
+                    b.HasIndex("LenderEmployeeId")
                         .IsUnique();
 
-                    b.HasIndex("Rol_Id")
+                    b.HasIndex("RolId")
                         .IsUnique();
 
                     b.ToTable("Users");
@@ -182,6 +182,45 @@ namespace Loan_Backend_DataAccess.Migrations
                         .IsRequired()
                         .HasColumnType("longtext");
 
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("tinyint(1)");
+
+                    b.Property<long?>("LoanId")
+                        .HasColumnType("bigint");
+
+                    b.Property<DateTime>("ModifiedDate")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<string>("ModifiedUser")
+                        .IsRequired()
+                        .HasColumnType("longtext");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("longtext");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("LoanId");
+
+                    b.ToTable("Documents");
+                });
+
+            modelBuilder.Entity("Loan_Backend_Models.Schema.File", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint");
+
+                    MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<long>("Id"));
+
+                    b.Property<DateTime>("CreatedDate")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<string>("CreatedUser")
+                        .IsRequired()
+                        .HasColumnType("longtext");
+
                     b.Property<DateTime>("ModifiedDate")
                         .HasColumnType("datetime(6)");
 
@@ -200,7 +239,7 @@ namespace Loan_Backend_DataAccess.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("Documents");
+                    b.ToTable("Files");
                 });
 
             modelBuilder.Entity("Loan_Backend_Models.Schema.Lender", b =>
@@ -269,7 +308,7 @@ namespace Loan_Backend_DataAccess.Migrations
                         .HasMaxLength(50)
                         .HasColumnType("varchar(50)");
 
-                    b.Property<long>("Lender_Id")
+                    b.Property<long>("LenderId")
                         .HasColumnType("bigint");
 
                     b.Property<DateTime>("ModifiedDate")
@@ -297,7 +336,7 @@ namespace Loan_Backend_DataAccess.Migrations
 
                     b.HasKey("Id");
 
-                    b.HasIndex("Lender_Id");
+                    b.HasIndex("LenderId");
 
                     b.ToTable("LenderEmployees");
                 });
@@ -313,12 +352,21 @@ namespace Loan_Backend_DataAccess.Migrations
                     b.Property<decimal>("Amount")
                         .HasColumnType("decimal(65,30)");
 
+                    b.Property<decimal>("Balance")
+                        .HasColumnType("decimal(65,30)");
+
                     b.Property<DateTime>("CreatedDate")
                         .HasColumnType("datetime(6)");
 
                     b.Property<string>("CreatedUser")
                         .IsRequired()
                         .HasColumnType("longtext");
+
+                    b.Property<DateTime>("EndDate")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<decimal>("Fee")
+                        .HasColumnType("decimal(65,30)");
 
                     b.Property<decimal>("Interest")
                         .HasColumnType("decimal(65,30)");
@@ -329,6 +377,9 @@ namespace Loan_Backend_DataAccess.Migrations
                     b.Property<string>("ModifiedUser")
                         .IsRequired()
                         .HasColumnType("longtext");
+
+                    b.Property<DateTime>("StartDate")
+                        .HasColumnType("datetime(6)");
 
                     b.Property<int>("TermInMonths")
                         .HasColumnType("int");
@@ -353,13 +404,13 @@ namespace Loan_Backend_DataAccess.Migrations
                         .IsRequired()
                         .HasColumnType("longtext");
 
-                    b.Property<long>("Customer_Id")
+                    b.Property<long>("CustomerId")
                         .HasColumnType("bigint");
 
-                    b.Property<long>("LenderEmployee_Id")
+                    b.Property<long>("LenderEmployeeId")
                         .HasColumnType("bigint");
 
-                    b.Property<long>("Loan_Id")
+                    b.Property<long>("LoanId")
                         .HasColumnType("bigint");
 
                     b.Property<DateTime>("ModifiedDate")
@@ -369,21 +420,42 @@ namespace Loan_Backend_DataAccess.Migrations
                         .IsRequired()
                         .HasColumnType("longtext");
 
-                    b.Property<long>("PaymentPlan_Id")
+                    b.Property<long?>("PaymentPlanId")
                         .HasColumnType("bigint");
 
                     b.HasKey("Id");
 
-                    b.HasIndex("Customer_Id");
+                    b.HasIndex("CustomerId");
 
-                    b.HasIndex("LenderEmployee_Id");
+                    b.HasIndex("LenderEmployeeId");
 
-                    b.HasIndex("Loan_Id");
+                    b.HasIndex("LoanId");
 
-                    b.HasIndex("PaymentPlan_Id")
-                        .IsUnique();
+                    b.HasIndex("PaymentPlanId");
 
                     b.ToTable("LoanCustomers");
+                });
+
+            modelBuilder.Entity("Loan_Backend_Models.Schema.LoanDocument", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint");
+
+                    MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<long>("Id"));
+
+                    b.Property<long>("LoanId")
+                        .HasColumnType("bigint");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("longtext");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("LoanId");
+
+                    b.ToTable("LoanDocuments");
                 });
 
             modelBuilder.Entity("Loan_Backend_Models.Schema.Payment", b =>
@@ -393,6 +465,9 @@ namespace Loan_Backend_DataAccess.Migrations
                         .HasColumnType("bigint");
 
                     MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<long>("Id"));
+
+                    b.Property<decimal>("AmortizedCapital")
+                        .HasColumnType("decimal(65,30)");
 
                     b.Property<decimal>("AmountPaid")
                         .HasColumnType("decimal(65,30)");
@@ -404,7 +479,10 @@ namespace Loan_Backend_DataAccess.Migrations
                         .IsRequired()
                         .HasColumnType("longtext");
 
-                    b.Property<long>("Loan_Id")
+                    b.Property<decimal>("InterestPaid")
+                        .HasColumnType("decimal(65,30)");
+
+                    b.Property<long>("LoanId")
                         .HasColumnType("bigint");
 
                     b.Property<DateTime>("ModifiedDate")
@@ -416,7 +494,7 @@ namespace Loan_Backend_DataAccess.Migrations
 
                     b.HasKey("Id");
 
-                    b.HasIndex("Loan_Id");
+                    b.HasIndex("LoanId");
 
                     b.ToTable("Payments");
                 });
@@ -436,7 +514,10 @@ namespace Loan_Backend_DataAccess.Migrations
                         .IsRequired()
                         .HasColumnType("longtext");
 
-                    b.Property<long>("Document_Id")
+                    b.Property<long>("FileId")
+                        .HasColumnType("bigint");
+
+                    b.Property<long?>("LoanCustomerId")
                         .HasColumnType("bigint");
 
                     b.Property<DateTime>("ModifiedDate")
@@ -448,7 +529,9 @@ namespace Loan_Backend_DataAccess.Migrations
 
                     b.HasKey("Id");
 
-                    b.HasIndex("Document_Id");
+                    b.HasIndex("FileId");
+
+                    b.HasIndex("LoanCustomerId");
 
                     b.ToTable("PaymentPlans");
                 });
@@ -468,7 +551,17 @@ namespace Loan_Backend_DataAccess.Migrations
                         .IsRequired()
                         .HasColumnType("longtext");
 
-                    b.Property<long>("Documen_Id")
+                    b.Property<string>("Customer")
+                        .IsRequired()
+                        .HasColumnType("longtext");
+
+                    b.Property<long?>("DocumenId")
+                        .HasColumnType("bigint");
+
+                    b.Property<long?>("FileId")
+                        .HasColumnType("bigint");
+
+                    b.Property<long>("LoanId")
                         .HasColumnType("bigint");
 
                     b.Property<DateTime>("ModifiedDate")
@@ -478,15 +571,15 @@ namespace Loan_Backend_DataAccess.Migrations
                         .IsRequired()
                         .HasColumnType("longtext");
 
-                    b.Property<long>("Payment_Id")
+                    b.Property<long>("PaymentId")
                         .HasColumnType("bigint");
 
                     b.HasKey("Id");
 
-                    b.HasIndex("Documen_Id")
+                    b.HasIndex("DocumenId")
                         .IsUnique();
 
-                    b.HasIndex("Payment_Id")
+                    b.HasIndex("PaymentId")
                         .IsUnique();
 
                     b.ToTable("Receipts");
@@ -496,13 +589,13 @@ namespace Loan_Backend_DataAccess.Migrations
                 {
                     b.HasOne("Loan_Backend_Models.Schema.LenderEmployee", "LenderEmployee")
                         .WithOne("User")
-                        .HasForeignKey("Loan_Backend_Models.Schema.Auth.User", "LenderEmployee_Id")
+                        .HasForeignKey("Loan_Backend_Models.Schema.Auth.User", "LenderEmployeeId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.HasOne("Loan_Backend_Models.Schema.Auth.Rol", "Rol")
+                    b.HasOne("Loan_Backend_Models.Schema.Auth.Role", "Rol")
                         .WithOne("User")
-                        .HasForeignKey("Loan_Backend_Models.Schema.Auth.User", "Rol_Id")
+                        .HasForeignKey("Loan_Backend_Models.Schema.Auth.User", "RolId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
@@ -511,11 +604,18 @@ namespace Loan_Backend_DataAccess.Migrations
                     b.Navigation("Rol");
                 });
 
+            modelBuilder.Entity("Loan_Backend_Models.Schema.Document", b =>
+                {
+                    b.HasOne("Loan_Backend_Models.Schema.Loan", null)
+                        .WithMany("Documents")
+                        .HasForeignKey("LoanId");
+                });
+
             modelBuilder.Entity("Loan_Backend_Models.Schema.LenderEmployee", b =>
                 {
                     b.HasOne("Loan_Backend_Models.Schema.Lender", "Lender")
                         .WithMany("LenderEmployees")
-                        .HasForeignKey("Lender_Id")
+                        .HasForeignKey("LenderId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
@@ -526,27 +626,25 @@ namespace Loan_Backend_DataAccess.Migrations
                 {
                     b.HasOne("Loan_Backend_Models.Schema.Customer", "Customer")
                         .WithMany("LoanCustomers")
-                        .HasForeignKey("Customer_Id")
+                        .HasForeignKey("CustomerId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
                     b.HasOne("Loan_Backend_Models.Schema.LenderEmployee", "LenderEmployee")
                         .WithMany("LoanCustomers")
-                        .HasForeignKey("LenderEmployee_Id")
+                        .HasForeignKey("LenderEmployeeId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
                     b.HasOne("Loan_Backend_Models.Schema.Loan", "Loan")
                         .WithMany("LoanCustomers")
-                        .HasForeignKey("Loan_Id")
+                        .HasForeignKey("LoanId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
                     b.HasOne("Loan_Backend_Models.Schema.PaymentPlan", "PaymentPlan")
-                        .WithOne("LoanCustomer")
-                        .HasForeignKey("Loan_Backend_Models.Schema.LoanCustomer", "PaymentPlan_Id")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
+                        .WithMany()
+                        .HasForeignKey("PaymentPlanId");
 
                     b.Navigation("Customer");
 
@@ -557,11 +655,22 @@ namespace Loan_Backend_DataAccess.Migrations
                     b.Navigation("PaymentPlan");
                 });
 
+            modelBuilder.Entity("Loan_Backend_Models.Schema.LoanDocument", b =>
+                {
+                    b.HasOne("Loan_Backend_Models.Schema.Loan", "Loan")
+                        .WithMany()
+                        .HasForeignKey("LoanId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Loan");
+                });
+
             modelBuilder.Entity("Loan_Backend_Models.Schema.Payment", b =>
                 {
                     b.HasOne("Loan_Backend_Models.Schema.Loan", "Loan")
                         .WithMany("Payments")
-                        .HasForeignKey("Loan_Id")
+                        .HasForeignKey("LoanId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
@@ -570,38 +679,41 @@ namespace Loan_Backend_DataAccess.Migrations
 
             modelBuilder.Entity("Loan_Backend_Models.Schema.PaymentPlan", b =>
                 {
-                    b.HasOne("Loan_Backend_Models.Schema.Document", "Document")
+                    b.HasOne("Loan_Backend_Models.Schema.File", "File")
                         .WithMany()
-                        .HasForeignKey("Document_Id")
+                        .HasForeignKey("FileId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.Navigation("Document");
+                    b.HasOne("Loan_Backend_Models.Schema.LoanCustomer", "LoanCustomer")
+                        .WithMany()
+                        .HasForeignKey("LoanCustomerId");
+
+                    b.Navigation("File");
+
+                    b.Navigation("LoanCustomer");
                 });
 
             modelBuilder.Entity("Loan_Backend_Models.Schema.Receipt", b =>
                 {
-                    b.HasOne("Loan_Backend_Models.Schema.Document", "Document")
+                    b.HasOne("Loan_Backend_Models.Schema.File", "File")
                         .WithOne("Receipt")
-                        .HasForeignKey("Loan_Backend_Models.Schema.Receipt", "Documen_Id")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
+                        .HasForeignKey("Loan_Backend_Models.Schema.Receipt", "DocumenId");
 
                     b.HasOne("Loan_Backend_Models.Schema.Payment", "Payment")
                         .WithOne("Receipt")
-                        .HasForeignKey("Loan_Backend_Models.Schema.Receipt", "Payment_Id")
+                        .HasForeignKey("Loan_Backend_Models.Schema.Receipt", "PaymentId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.Navigation("Document");
+                    b.Navigation("File");
 
                     b.Navigation("Payment");
                 });
 
-            modelBuilder.Entity("Loan_Backend_Models.Schema.Auth.Rol", b =>
+            modelBuilder.Entity("Loan_Backend_Models.Schema.Auth.Role", b =>
                 {
-                    b.Navigation("User")
-                        .IsRequired();
+                    b.Navigation("User");
                 });
 
             modelBuilder.Entity("Loan_Backend_Models.Schema.Customer", b =>
@@ -609,7 +721,7 @@ namespace Loan_Backend_DataAccess.Migrations
                     b.Navigation("LoanCustomers");
                 });
 
-            modelBuilder.Entity("Loan_Backend_Models.Schema.Document", b =>
+            modelBuilder.Entity("Loan_Backend_Models.Schema.File", b =>
                 {
                     b.Navigation("Receipt");
                 });
@@ -623,12 +735,13 @@ namespace Loan_Backend_DataAccess.Migrations
                 {
                     b.Navigation("LoanCustomers");
 
-                    b.Navigation("User")
-                        .IsRequired();
+                    b.Navigation("User");
                 });
 
             modelBuilder.Entity("Loan_Backend_Models.Schema.Loan", b =>
                 {
+                    b.Navigation("Documents");
+
                     b.Navigation("LoanCustomers");
 
                     b.Navigation("Payments");
@@ -637,11 +750,6 @@ namespace Loan_Backend_DataAccess.Migrations
             modelBuilder.Entity("Loan_Backend_Models.Schema.Payment", b =>
                 {
                     b.Navigation("Receipt");
-                });
-
-            modelBuilder.Entity("Loan_Backend_Models.Schema.PaymentPlan", b =>
-                {
-                    b.Navigation("LoanCustomer");
                 });
 #pragma warning restore 612, 618
         }

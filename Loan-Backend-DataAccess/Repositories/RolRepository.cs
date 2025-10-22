@@ -6,24 +6,24 @@ namespace Loan_Backend_DataAccess.Repositories
 {
     public class RolRepository(LoanAppContext context) : IRolRepository
     {
-        public async Task<Rol> Add(Rol rol)
+        public async Task<Role> Add(Role rol)
         {
             context.Roles.Add(rol);
             await context.SaveChangesAsync();
             return rol;
         }
 
-        public async Task<IEnumerable<Rol>> GetAll()
+        public async Task<IEnumerable<Role>> GetAll()
         {
             return await context.Roles.ToListAsync();
         }
 
-        public async Task<Rol?> GetById(long id)
+        public async Task<Role?> GetById(long id)
         {
             return await context.Roles.FindAsync(id);
         }
 
-        public async Task<Rol> Update(Rol rol)
+        public async Task<Role> Update(Role rol)
         {
             context.Roles.Update(rol);
             await context.SaveChangesAsync();

@@ -27,5 +27,6 @@ namespace Loan_Backend_Models.Schema
 
         public IEnumerable<LoanCustomer>? LoanCustomers { get; set; }
         public IEnumerable<Payment>? Payments { get; set; }
+        public IEnumerable<Document>? Documents { get; set; }
     }
 }

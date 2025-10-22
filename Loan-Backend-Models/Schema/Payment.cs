@@ -10,7 +10,7 @@ namespace Loan_Backend_Models.Schema
         [DatabaseGenerated(DatabaseGeneratedOption.Identity)]
         public long Id { get; set; }
 
-        public long Loan_Id { get; set; }
+        public long LoanId { get; set; }
 
         public decimal AmountPaid { get; set; }
 
@@ -19,7 +19,7 @@ namespace Loan_Backend_Models.Schema
         public decimal InterestPaid { get; set; }
 
 
-        [ForeignKey("Loan_Id")]
+        [ForeignKey("LoanId")]
         public Loan? Loan { get; set; }
         public Receipt? Receipt { get; set; }
     }

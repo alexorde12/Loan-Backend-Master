@@ -4,7 +4,7 @@ using System.ComponentModel.DataAnnotations.Schema;
 
 namespace Loan_Backend_Models.Schema.Auth
 {
-    public class Rol : Audit
+    public class Role : Audit
     {
         [Key]
         [DatabaseGenerated(DatabaseGeneratedOption.Identity)]
@@ -17,6 +17,6 @@ namespace Loan_Backend_Models.Schema.Auth
         public required string Lastname { get; set; }
 
 
-        public required User User { get; set; }
+        public User? User { get; set; }
     }
 }

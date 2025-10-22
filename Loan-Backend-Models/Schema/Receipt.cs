@@ -9,13 +9,15 @@ namespace Loan_Backend_Models.Schema
         [Key]
         [DatabaseGenerated(DatabaseGeneratedOption.Identity)]
         public long Id { get; set; }
-        public long Payment_Id { get; set; }
-        public long Documen_Id { get; set; }
+        public long PaymentId { get; set; }
+        public long LoanId { get; set; }
+        public required string Customer { get; set; }
+        public long? FileId { get; set; }
 
 
-        [ForeignKey("Payment_Id")]
+        [ForeignKey("PaymentId")]
         public Payment? Payment { get; set; }
-        [ForeignKey("Documen_Id")]
-        public Document? Document { get; set; }
+        [ForeignKey("DocumenId")]
+        public File? File { get; set; }
     }
 }

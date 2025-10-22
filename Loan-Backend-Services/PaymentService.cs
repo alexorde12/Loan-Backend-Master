@@ -9,7 +9,8 @@ namespace Loan_Backend_Services
 {
     public class PaymentService(ILoanRepository loanRepository,
         ILoanCustomerRepository loanCustomerRepository,
-        IPaymentRepository paymentRepository) : IPaymentService
+        IPaymentRepository paymentRepository,
+        IRecepitRepository recepitRepository) : IPaymentService
     {
         public async Task<PaymentResponseDto> AddPayment(PaymentRequestDto request)
         {
@@ -38,10 +39,15 @@ namespace Loan_Backend_Services
             loanInfo.Loan.Balance = paymentDetails.NewPendingAmount;
             await loanRepository.Update(loanInfo.Loan);
 
+            var receiptModel = paymentEntity.ToReceiptDbModel($"{loanInfo.Customer.Name} {loanInfo.Customer.Lastname}",
+                loanInfo.Loan.Id, request.User!);
+
+            await recepitRepository.Add(receiptModel);
+
             response.CustomerName = $"{loanInfo.Customer.Name} {loanInfo.Customer.Lastname}";
             response.LoanId = loanInfo.Loan.Id;
             response.AmountPaid = paymentEntity.AmountPaid;
-            response.OperationMessage = $"Loan {loanInfo.Loan.Id} was applied succesfully,,Payment Id {paymentEntity.Id}.";
+            response.OperationMessage = $"Loan {loanInfo.Loan.Id} was applied succesfully, Payment Id {paymentEntity.Id}.";
             response.OperationSuccesfull = true;
 
             return response;

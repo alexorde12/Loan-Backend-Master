@@ -20,7 +20,7 @@ namespace Loan_Backend_DataAccess.Mappers
                 Email = request.Email,
                 TotalCashAvalaible = request.TotalCashAvalaible,
                 TotalProfitabiility = 0,
-                Lender_Id = request.Lender_Id,
+                LenderId = request.Lender_Id,
                 Lender = lender,
                 CreatedDate = DateTime.Now,
                 CreatedUser = AuditHelper.DefineAuditUser(request.User!),

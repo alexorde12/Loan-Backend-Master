@@ -30,11 +30,11 @@ namespace Loan_Backend_Models.Schema
 
         public decimal TotalProfitabiility { get; set; }
 
-        public long Lender_Id { get; set; }
+        public long LenderId { get; set; }
 
 
-        [ForeignKey("Lender_Id")]
-        public required Lender Lender { get; set; }
+        [ForeignKey("LenderId")]
+        public Lender? Lender { get; set; }
         public IEnumerable<LoanCustomer>? LoanCustomers { get; set; }
         public User? User { get; set; }
     }

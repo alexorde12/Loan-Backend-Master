@@ -20,14 +20,14 @@ namespace Loan_Backend_Models.Schema.Auth
         [StringLength(10)]
         public required string Status { get; set; }
 
-        public long Rol_Id { get; set; }
+        public long RolId { get; set; }
 
-        public long LenderEmployee_Id { get; set; }
+        public long LenderEmployeeId { get; set; }
 
 
-        [ForeignKey("Rol_Id")]
-        public required Rol Rol { get; set; }
-        [ForeignKey("LenderEmployee_Id")]
-        public required LenderEmployee LenderEmployee { get; set; }
+        [ForeignKey("RolId")]
+        public Role? Rol { get; set; }
+        [ForeignKey("LenderEmployeeId")]
+        public LenderEmployee? LenderEmployee { get; set; }
     }
 }

@@ -9,7 +9,9 @@ namespace Loan_Backend_Services
     public class LoanService(ILoanRepository loanRepository,
         ILoanCustomerRepository loanCustomerRepository,
         ICustomerRepository customerRepository,
-        ILenderEmployeeRepository lenderEmployeeRepository) : ILoanService
+        ILenderEmployeeRepository lenderEmployeeRepository,
+        IDocumentRepository documentRepository,
+        ILoanDocumentRepository loanDocumentRepository) : ILoanService
     {
         public async Task<LoanResponseDto> AddLoan(LoanRequestDto request)
         {
@@ -24,6 +26,16 @@ namespace Loan_Backend_Services
 
                 var loanCustomerEntity = request.ToLoanCustomerDbModel(customer, employee, loanSavedEntity);
                 await loanCustomerRepository.Add(loanCustomerEntity);
+
+                foreach (var document in request.Documents ?? [])
+                {
+                    var existingDocument = await documentRepository.GetById(document.Id);
+                    if (existingDocument != null)
+                    {
+                        var loanDocumentEntity = document.ToLoanDocumentDbModel(loanSavedEntity);
+                        await loanDocumentRepository.Add(loanDocumentEntity);
+                    }
+                }
 
                 response = new LoanResponseDto
                 {

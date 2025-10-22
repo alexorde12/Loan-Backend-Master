@@ -18,7 +18,7 @@ namespace Loan_Backend_DataAccess.Repositories
             return await context.LoanCustomers
                 .Include(x => x.Loan)
                 .Include(x => x.Customer)
-                .FirstOrDefaultAsync(x => x.Loan_Id == loanId);
+                .FirstOrDefaultAsync(x => x.LoanId == loanId);
         }
     }
 }
