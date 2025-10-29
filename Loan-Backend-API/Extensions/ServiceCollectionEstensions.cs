@@ -42,6 +42,8 @@ namespace Loan_Backend_API.Extensions
             services.AddTransient<ICustomerService, CustomerService>();
             services.AddTransient<ILenderEmployeeService, LenderEmployeeService>();
             services.AddTransient<IPaymentService, PaymentService>();
+            services.AddTransient<IAuthService, AuthService>();
+            services.AddTransient<ITokenService, TokenService>();
         }
 
         public static void RegisterValidators(this IServiceCollection services)

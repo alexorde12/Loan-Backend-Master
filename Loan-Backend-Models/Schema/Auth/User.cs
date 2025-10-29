@@ -1,7 +1,6 @@
 ﻿using Loan_Backend_Models.Commons;
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
-using System.Security.Principal;
 
 namespace Loan_Backend_Models.Schema.Auth
 {

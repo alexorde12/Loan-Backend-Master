@@ -9,7 +9,21 @@ namespace Loan_Backend_DataAccess
         #region Auth DbSets
         public DbSet<User> Users { get; set; }
         public DbSet<Role> Roles { get; set; }
+        public DbSet<RefreshToken> RefreshTokens { get; set; }
         #endregion
+
+        protected override void OnModelCreating(ModelBuilder modelBuilder)
+        {
+            modelBuilder.Entity<User>()
+                .HasIndex(u => u.Username)
+                .IsUnique();
+
+            modelBuilder.Entity<LenderEmployee>()
+                .HasIndex(e => e.Email)
+                .IsUnique();
+
+            base.OnModelCreating(modelBuilder);
+        }
 
         #region Business DbSets
         public DbSet<Lender> Lenders { get; set; }

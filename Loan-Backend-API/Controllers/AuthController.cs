@@ -1,40 +1,41 @@
 ﻿using Loan_Backend_Models.Commons;
 using Loan_Backend_Models.Dtos;
+using Loan_Backend_Services.Interfaces;
+using Loan_Backend_Services.Interfaces.Auth;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.IdentityModel.Tokens;
-using System.IdentityModel.Tokens.Jwt;
-using System.Security.Claims;
-using System.Text;
 
 namespace Loan_Backend_API.Controllers
 {
     [ApiController]
     [Route(SystemParameters.EndpointsPrefix)]
-    public class AuthController(IConfiguration configuration) : ControllerBase
+    public class AuthController(ITokenService tokenService,
+        IAuthService authService,
+        IUserService userService) : ControllerBase
     {
-        // NOTA IMPORTANTE: Esta clave DEBE ser IGUAL a la usada en Program.cs
-        private readonly string JwtSecretKey = configuration["Authentication:SecretKey"]!;
-
-        // Almacenamiento simulado de Refresh Tokens (En producción: usar DB, ej. Firestore)
-        private static readonly List<string> _refreshTokens = new List<string>();
 
         [HttpPost("login")]
-        public IActionResult Login([FromBody] LoginRequestDto model)
+        public async Task<IActionResult> Login([FromBody] LoginRequestDto model)
         {
             // *** SIMULACIÓN DE VALIDACIÓN DE CREDENCIALES ***
-            if (model.Username != "Churumaju" || model.Password != "123456789")
+            if (string.IsNullOrEmpty(model.Username) || string.IsNullOrEmpty(model.Password))
             {
                 return Unauthorized(new { Message = "Invalid credentials." });
             }
 
+            // Todo: Aquí deberías validar las credenciales contra tu base de datos e implementar hash para passwords.
+
+            // NOTA: En un sistema real, aquí obtendrías el ID del usuario de tu DB.
+            var userId = "churumaju_id_123";
+
             // 1. Credenciales válidas: Generar Access Token
-            var accessToken = GenerateJwtToken(model.Username, "Superadmin");
+            var accessToken = authService.GenerateJwtToken(model.Username, "Superadmin");
 
             // 2. Generar Refresh Token (Larga vida)
-            var refreshToken = GenerateRefreshToken();
+            var refreshToken = authService.GenerateRefreshToken();
 
             // 3. Almacenar el Refresh Token para validación futura
-            _refreshTokens.Add(refreshToken);
+            await tokenService.SaveRefreshToken(refreshToken, userId);
 
             return Ok(new
             {
@@ -45,71 +46,65 @@ namespace Loan_Backend_API.Controllers
         }
 
         [HttpPost("refresh")]
-        public IActionResult Refresh([FromBody] TokenResponseDto request)
+        public async Task<IActionResult> Refresh([FromBody] TokenResponseDto request)
         {
-            // 1. Verificar si el Refresh Token existe y es válido
-            if (!_refreshTokens.Contains(request.RefreshToken))
+            if (string.IsNullOrEmpty(request.RefreshToken))
+            {
+                return BadRequest(new { Message = "Refresh token is required." });
+            }
+
+            // 1. Validar en la DB: busca que no esté revocado y no haya expirado.
+            var storedToken = await tokenService.GetValidRefreshToken(request.RefreshToken);
+
+            if (storedToken == null)
             {
                 return Unauthorized(new { Message = "Invalid or expired Refresh Token." });
             }
 
-            // 2. Simulación de extracción de claims del token vencido (solo para obtener el usuario/rol)
-            // En un caso real, necesitarías lógica para leer el token sin validación de expiración.
-            // Para este ejemplo simple, asumimos que el usuario es siempre "testuser" y el rol "Admin"
+            // 2. Revocar el token usado (Token Rotation)
+            await tokenService.RevokeRefreshToken(storedToken.Id);
+
+            // 3. Simulación de datos del usuario (usando el UserId del token almacenado)
             var username = "Churumaju";
             var role = "Superadmin";
 
-            // 3. Remover el token antiguo (por seguridad, para que no pueda ser usado de nuevo)
-            _refreshTokens.Remove(request.RefreshToken);
-
             // 4. Generar nuevos tokens
-            var newAccessToken = GenerateJwtToken(username, role);
-            var newRefreshToken = GenerateRefreshToken();
+            var newAccessToken = authService.GenerateJwtToken(username, role);
+            var newRefreshToken = authService.GenerateRefreshToken();
 
-            // 5. Almacenar el nuevo Refresh Token
-            _refreshTokens.Add(newRefreshToken);
+            // 5. Almacenar el nuevo Refresh Token en la DB
+            await tokenService.SaveRefreshToken(newRefreshToken, storedToken.UserId);
 
             return Ok(new
             {
                 Token = newAccessToken,
                 RefreshToken = newRefreshToken,
-                Message = "Token renewed sucesfully."
+                Message = "Token renewed successfully."
             });
         }
 
-        private string GenerateJwtToken(string username, string role)
+        [HttpPost("logout")]
+        [Authorize]
+        public async Task<IActionResult> Logout([FromBody] TokenResponseDto request)
         {
-            var key = Encoding.UTF8.GetBytes(JwtSecretKey);
-
-            var claims = new[]
+            if (string.IsNullOrEmpty(request.RefreshToken))
             {
-                new Claim(JwtRegisteredClaimNames.Sub, username),
-                new Claim(JwtRegisteredClaimNames.Jti, Guid.NewGuid().ToString()),
-                new Claim(ClaimTypes.Name, username),
-                new Claim(ClaimTypes.Role, role)
-            };
+                return BadRequest(new { Message = "Refresh token is required for logout." });
+            }
 
-            var securityKey = new SymmetricSecurityKey(key);
-            var credentials = new SigningCredentials(securityKey, SecurityAlgorithms.HmacSha256);
+            // 1. Buscar el token en la DB
+            var storedToken = await tokenService.GetToken(request.RefreshToken);
 
-            var tokenDescriptor = new SecurityTokenDescriptor
+            if (storedToken == null)
             {
-                Subject = new ClaimsIdentity(claims),
-                // El Access Token debe tener un tiempo de vida corto (ej. 15-60 minutos)
-                Expires = DateTime.UtcNow.AddMinutes(30),
-                SigningCredentials = credentials
-            };
+                // Se considera éxito, ya que el objetivo (que el token no sea válido) se cumple.
+                return Ok(new { Message = "Logout successful (token not found or already revoked)." });
+            }
 
-            var tokenHandler = new JwtSecurityTokenHandler();
-            var token = tokenHandler.CreateToken(tokenDescriptor);
+            // 2. Revocar el token
+            await tokenService.RevokeRefreshToken(storedToken.Id);
 
-            return tokenHandler.WriteToken(token);
-        }
-
-        private string GenerateRefreshToken()
-        {
-            // Un Refresh Token es simplemente un string largo e impredecible (ej. GUID)
-            return Guid.NewGuid().ToString("N");
+            return Ok(new { Message = "Logout successful. Token has been revoked." });
         }
     }
 }
