@@ -12,8 +12,8 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace Loan_Backend_DataAccess.Migrations
 {
     [DbContext(typeof(LoanAppContext))]
-    [Migration("20251029023634_AddTableRefreshToken")]
-    partial class AddTableRefreshToken
+    [Migration("20251030004702_PasswordLengthChangeInTableUser")]
+    partial class PasswordLengthChangeInTableUser
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -27,11 +27,11 @@ namespace Loan_Backend_DataAccess.Migrations
 
             modelBuilder.Entity("Loan_Backend_Models.Schema.Auth.RefreshToken", b =>
                 {
-                    b.Property<int>("Id")
+                    b.Property<long>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("int");
+                        .HasColumnType("bigint");
 
-                    MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<int>("Id"));
+                    MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<long>("Id"));
 
                     b.Property<DateTime>("CreatedAt")
                         .HasColumnType("datetime(6)");
@@ -69,11 +69,6 @@ namespace Loan_Backend_DataAccess.Migrations
                     b.Property<string>("CreatedUser")
                         .IsRequired()
                         .HasColumnType("longtext");
-
-                    b.Property<string>("Lastname")
-                        .IsRequired()
-                        .HasMaxLength(100)
-                        .HasColumnType("varchar(100)");
 
                     b.Property<DateTime>("ModifiedDate")
                         .HasColumnType("datetime(6)");
@@ -119,8 +114,8 @@ namespace Loan_Backend_DataAccess.Migrations
 
                     b.Property<string>("Password")
                         .IsRequired()
-                        .HasMaxLength(50)
-                        .HasColumnType("varchar(50)");
+                        .HasMaxLength(100)
+                        .HasColumnType("varchar(100)");
 
                     b.Property<long>("RolId")
                         .HasColumnType("bigint");
@@ -141,6 +136,9 @@ namespace Loan_Backend_DataAccess.Migrations
                         .IsUnique();
 
                     b.HasIndex("RolId")
+                        .IsUnique();
+
+                    b.HasIndex("Username")
                         .IsUnique();
 
                     b.ToTable("Users");
@@ -318,7 +316,6 @@ namespace Loan_Backend_DataAccess.Migrations
                     MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<long>("Id"));
 
                     b.Property<string>("Address")
-                        .IsRequired()
                         .HasMaxLength(100)
                         .HasColumnType("varchar(100)");
 
@@ -330,6 +327,7 @@ namespace Loan_Backend_DataAccess.Migrations
                         .HasColumnType("longtext");
 
                     b.Property<string>("Email")
+                        .IsRequired()
                         .HasMaxLength(100)
                         .HasColumnType("varchar(100)");
 
@@ -354,7 +352,6 @@ namespace Loan_Backend_DataAccess.Migrations
                         .HasColumnType("varchar(50)");
 
                     b.Property<string>("Phone")
-                        .IsRequired()
                         .HasMaxLength(15)
                         .HasColumnType("varchar(15)");
 
@@ -365,6 +362,9 @@ namespace Loan_Backend_DataAccess.Migrations
                         .HasColumnType("decimal(65,30)");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("Email")
+                        .IsUnique();
 
                     b.HasIndex("LenderId");
 

@@ -11,6 +11,7 @@ using Loan_Backend_Models.Schema.Auth;
 using Loan_Backend_Services;
 using Loan_Backend_Services.Interfaces;
 using Loan_Backend_Services.Interfaces.Auth;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using System.Diagnostics.CodeAnalysis;
 
@@ -53,6 +54,12 @@ namespace Loan_Backend_API.Extensions
             services.AddTransient<IValidator<PaymentRequestDto>, PaymentRequestValidator>();
             services.AddTransient<IValidator<LoanRequestDto>, LoanRequestValidator>();
         }
+
+        public static void RegisterHelpers(this IServiceCollection services)
+        {
+            services.AddScoped<IPasswordHasher<EmployeeRequestDto>, PasswordHasher<EmployeeRequestDto>>();
+        }
+
         public static void RegisterDatabase(this IServiceCollection services, IConfigurationRoot configuration)
         {
             _ = bool.TryParse(configuration[SystemParameters.DatabaseConnectionTypeState], out var connectionTypeState);
@@ -93,12 +100,20 @@ namespace Loan_Backend_API.Extensions
                         if (dbContext.Roles.Any())
                             return;
 
-                        dbContext.Roles.Add(
+                        dbContext.Roles.AddRange(
                             new Role
                             {
                                 Id = 1,
                                 Name = "Super",
-                                Lastname = "Admin",
+                                CreatedDate = DateTime.Now,
+                                CreatedUser = SystemParameters.DefaultUser,
+                                ModifiedDate = DateTime.Now,
+                                ModifiedUser = SystemParameters.DefaultUser
+                            },
+                            new Role
+                            {
+                                Id = 2,
+                                Name = "Employee",
                                 CreatedDate = DateTime.Now,
                                 CreatedUser = SystemParameters.DefaultUser,
                                 ModifiedDate = DateTime.Now,
@@ -174,16 +189,24 @@ namespace Loan_Backend_API.Extensions
                         if (await dbContext.Roles.AnyAsync(cancellationToken))
                             return;
 
-                        await dbContext.Roles.AddAsync(new Role
+                        await dbContext.Roles.AddRangeAsync(new Role
                         {
                             Id = 1,
                             Name = "Super",
-                            Lastname = "Admin",
                             CreatedDate = DateTime.Now,
                             CreatedUser = SystemParameters.DefaultUser,
                             ModifiedDate = DateTime.Now,
                             ModifiedUser = SystemParameters.DefaultUser
-                        }, cancellationToken);
+                        },
+                        new Role
+                        {
+                            Id = 1,
+                            Name = "Super",
+                            CreatedDate = DateTime.Now,
+                            CreatedUser = SystemParameters.DefaultUser,
+                            ModifiedDate = DateTime.Now,
+                            ModifiedUser = SystemParameters.DefaultUser
+                        });
 
 
                         if (await dbContext.LenderEmployees.AnyAsync(cancellationToken))

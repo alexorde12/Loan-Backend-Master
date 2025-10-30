@@ -11,5 +11,7 @@
         public static readonly string PaymentPlanReceiptType = "PaymentPlan";
 
         public static readonly string DefaultUser = "System";
+
+        public static readonly int EmployeeRoleId = 2;
     }
 }

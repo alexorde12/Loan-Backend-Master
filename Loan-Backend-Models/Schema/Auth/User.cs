@@ -13,7 +13,7 @@ namespace Loan_Backend_Models.Schema.Auth
         [StringLength(50)]
         public required string Username { get; set; }
 
-        [StringLength(50)]
+        [StringLength(100)]
         public required string Password { get; set; }
 
         [StringLength(10)]

@@ -1,8 +1,6 @@
 ﻿using FluentValidation;
-using Loan_Backend_API.Validators;
 using Loan_Backend_Models.Commons;
 using Loan_Backend_Models.Dtos.Entities.Request;
-using Loan_Backend_Services;
 using Loan_Backend_Services.Interfaces;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;

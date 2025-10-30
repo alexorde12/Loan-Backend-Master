@@ -21,12 +21,12 @@ namespace Loan_Backend_DataAccess.Repositories
                 .ToListAsync();
         }
 
-        public async Task<User?> GetById(long id)
+        public async Task<User?> Get(string username)
         {
             return await context.Users
                 .Include(x => x.Rol)
                 .Include(x => x.LenderEmployee)
-                .FirstOrDefaultAsync(x => x.Id == id);
+                .FirstOrDefaultAsync(x => x.Username == username);
         }
 
         public async Task<User?> GetUserStatus(string username)

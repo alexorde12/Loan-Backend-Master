@@ -6,7 +6,7 @@ namespace Loan_Backend_DataAccess.Repositories.Interfaces.Auth
     {
         Task<User> Add(User user);
         Task<User> Update(User user);
-        Task<User?> GetById(long id);
+        Task<User?> Get(string username);
         Task<IEnumerable<User>> GetAll();
         Task<User?> GetUserStatus(string username);
     }

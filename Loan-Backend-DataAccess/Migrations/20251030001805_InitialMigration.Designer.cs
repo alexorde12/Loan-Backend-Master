@@ -12,8 +12,8 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace Loan_Backend_DataAccess.Migrations
 {
     [DbContext(typeof(LoanAppContext))]
-    [Migration("20251029031104_AddRequiredFieldsToUserAndEmployeeTables")]
-    partial class AddRequiredFieldsToUserAndEmployeeTables
+    [Migration("20251030001805_InitialMigration")]
+    partial class InitialMigration
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -69,11 +69,6 @@ namespace Loan_Backend_DataAccess.Migrations
                     b.Property<string>("CreatedUser")
                         .IsRequired()
                         .HasColumnType("longtext");
-
-                    b.Property<string>("Lastname")
-                        .IsRequired()
-                        .HasMaxLength(100)
-                        .HasColumnType("varchar(100)");
 
                     b.Property<DateTime>("ModifiedDate")
                         .HasColumnType("datetime(6)");
@@ -321,7 +316,6 @@ namespace Loan_Backend_DataAccess.Migrations
                     MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<long>("Id"));
 
                     b.Property<string>("Address")
-                        .IsRequired()
                         .HasMaxLength(100)
                         .HasColumnType("varchar(100)");
 
@@ -358,7 +352,6 @@ namespace Loan_Backend_DataAccess.Migrations
                         .HasColumnType("varchar(50)");
 
                     b.Property<string>("Phone")
-                        .IsRequired()
                         .HasMaxLength(15)
                         .HasColumnType("varchar(15)");
 

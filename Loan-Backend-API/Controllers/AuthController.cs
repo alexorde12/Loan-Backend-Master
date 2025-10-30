@@ -1,8 +1,11 @@
-﻿using Loan_Backend_Models.Commons;
+﻿using Loan_Backend_DataAccess.Mappers;
+using Loan_Backend_Models.Commons;
 using Loan_Backend_Models.Dtos;
+using Loan_Backend_Models.Dtos.Entities.Request;
 using Loan_Backend_Services.Interfaces;
 using Loan_Backend_Services.Interfaces.Auth;
 using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 
 namespace Loan_Backend_API.Controllers
@@ -10,37 +13,34 @@ namespace Loan_Backend_API.Controllers
     [ApiController]
     [Route(SystemParameters.EndpointsPrefix)]
     public class AuthController(ITokenService tokenService,
-        IAuthService authService,
-        IUserService userService) : ControllerBase
+        IAuthService authService) : ControllerBase
     {
 
         [HttpPost("login")]
         public async Task<IActionResult> Login([FromBody] LoginRequestDto model)
         {
-            // *** SIMULACIÓN DE VALIDACIÓN DE CREDENCIALES ***
-            if (string.IsNullOrEmpty(model.Username) || string.IsNullOrEmpty(model.Password))
-            {
+            var userInfo = await authService.VerifyUserInformation(model);
+
+            if (userInfo == null)
                 return Unauthorized(new { Message = "Invalid credentials." });
-            }
 
-            // Todo: Aquí deberías validar las credenciales contra tu base de datos e implementar hash para passwords.
+            var validatePassword = authService.VerifyPassword(userInfo, model.Password);
 
-            // NOTA: En un sistema real, aquí obtendrías el ID del usuario de tu DB.
-            var userId = "churumaju_id_123";
+            if (!validatePassword)
+                return Unauthorized(new { Message = "Invalid credentials." });
 
-            // 1. Credenciales válidas: Generar Access Token
+            var userId = userInfo.Email;
+
             var accessToken = authService.GenerateJwtToken(model.Username, "Superadmin");
 
-            // 2. Generar Refresh Token (Larga vida)
             var refreshToken = authService.GenerateRefreshToken();
 
-            // 3. Almacenar el Refresh Token para validación futura
             await tokenService.SaveRefreshToken(refreshToken, userId);
 
             return Ok(new
             {
                 Token = accessToken,
-                RefreshToken = refreshToken, // Enviamos el refresh token al cliente
+                RefreshToken = refreshToken,
                 Message = "Login succesfully. Use the token to access and RefreshToken to renew."
             });
         }

@@ -18,10 +18,10 @@ namespace Loan_Backend_Models.Schema
         public required string Lastname { get; set; }
 
         [StringLength(100)]
-        public required string Address { get; set; }
+        public string? Address { get; set; }
 
         [StringLength(15)]
-        public required string Phone { get; set; }
+        public string? Phone { get; set; }
 
         [StringLength(100)]
         public required string Email { get; set; }

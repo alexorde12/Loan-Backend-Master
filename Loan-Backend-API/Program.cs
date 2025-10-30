@@ -57,6 +57,7 @@ builder.Services.RegisterDatabase(configuration);
 builder.Services.RegisterRepositories();
 builder.Services.RegisterServices();
 builder.Services.RegisterValidators();
+builder.Services.RegisterHelpers();
 
 builder.Services.AddSwaggerGen(options =>
 {

@@ -1,5 +1,9 @@
-﻿using Loan_Backend_DataAccess.Repositories.Interfaces.Auth;
+﻿using Loan_Backend_DataAccess.Mappers;
+using Loan_Backend_Models.Dtos;
+using Loan_Backend_Models.Dtos.Entities.Request;
 using Loan_Backend_Services.Interfaces;
+using Loan_Backend_Services.Interfaces.Auth;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.Extensions.Configuration;
 using Microsoft.IdentityModel.Tokens;
 using System.IdentityModel.Tokens.Jwt;
@@ -8,8 +12,9 @@ using System.Text;
 
 namespace Loan_Backend_Services
 {
-    public class AuthService(IUserRepository userRepository,
-        IConfiguration configuration) : IAuthService
+    public class AuthService(IUserService userService,
+        IConfiguration configuration,
+        IPasswordHasher<EmployeeRequestDto> passwordHasher) : IAuthService
     {
         private readonly string JwtSecretKey = configuration["Authentication:SecretKey"]!;
         public string GenerateJwtToken(string username, string role)
@@ -52,6 +57,27 @@ namespace Loan_Backend_Services
             }
 
             return Convert.ToBase64String(randomNumber);
+        }
+
+        public bool VerifyPassword(EmployeeRequestDto employee, string incomingPassword)
+        {
+            var passwordVerificationResult = passwordHasher.VerifyHashedPassword(
+                employee,
+                employee.Password,
+                incomingPassword
+            );
+
+            return passwordVerificationResult == PasswordVerificationResult.Success || 
+                passwordVerificationResult == PasswordVerificationResult.SuccessRehashNeeded;
+        }
+
+        public async Task<EmployeeRequestDto> VerifyUserInformation(LoginRequestDto loginRequestDto)
+        {
+            var userLoginInfo = await userService.GetUser(loginRequestDto.Username);
+            if (userLoginInfo == null)
+                return null!;
+
+            return userLoginInfo.ToEmployeeRequestDtoModel();
         }
     }
 }
