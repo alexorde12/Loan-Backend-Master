@@ -1,6 +1,8 @@
 using Loan_Backend_API.Extensions;
 using Loan_Backend_API.Middlewares;
+using Loan_Backend_DataAccess;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi.Models;
 using System.Text;
@@ -108,6 +110,27 @@ app.UseHttpsRedirection();
 
 app.UseRouting();
 app.UseCors("AllowAllPolicy");
+var logger = app.Services.GetRequiredService<ILogger<Program>>();
+
+try
+{
+    logger.LogInformation("Starting application. Trying to apply migrations...");
+
+    using (var scope = app.Services.CreateScope())
+    {
+        var dbContext = scope.ServiceProvider.GetRequiredService<LoanAppContext>();
+
+        dbContext.Database.Migrate();
+    }
+
+    logger.LogInformation("Migrations applied succesfully (or up to date).");
+}
+catch (Exception ex)
+{
+    logger.LogError(ex, "An error ocurred to apply migrations.");
+
+    Environment.Exit(1);
+}
 app.UseAuthentication();
 app.UseMiddleware<UserStatusMiddleware>();
 app.UseAuthorization();

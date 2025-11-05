@@ -1,4 +1,5 @@
-﻿using Loan_Backend_Models.Commons;
+﻿using Loan_Backend_DataAccess.Repositories.Interfaces.Auth;
+using Loan_Backend_Models.Commons;
 using Loan_Backend_Models.Enums;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
@@ -8,7 +9,7 @@ namespace Loan_Backend_API.Controllers
 {
     [ApiController]
     [Route(SystemParameters.EndpointsPrefix)]
-    public class UserController : ControllerBase
+    public class UserController(IUserRepository userRepository) : ControllerBase
     {
         [Authorize]
         [HttpGet("UserStatus")]
@@ -25,6 +26,30 @@ namespace Loan_Backend_API.Controllers
             {
                 status = UserStatuses.Active
             });
+        }
+
+        [HttpGet("users")]
+        [Authorize]
+        public async Task<IActionResult> GetPublicData()
+        {
+            var userCreated = await userRepository.Get("Churumaju");
+            
+            if (userCreated == null)
+                return BadRequest(new { Message = "User not found." });
+
+            return Ok(new UserResponseDto
+            {
+                Username = userCreated?.Username,
+                Email = userCreated?.LenderEmployee?.Email,
+                Role = userCreated?.Rol?.Name
+            });
+        }
+
+        internal class UserResponseDto
+        {
+            public string? Username { get; set; }
+            public string? Email { get; set; }
+            public string? Role { get; set; }
         }
     }
 }

@@ -1,0 +1,45 @@
+version: '3.8' # Versión de Docker Compose
+
+services:
+  # 1. SERVICIO DE LA BASE DE DATOS MYSQL
+  mysql_db:
+    image: mysql:8.0
+    container_name: loan-mysql-db
+    restart: always
+    environment:
+      # Las variables son leídas desde el archivo .env
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+      MYSQL_DATABASE: ${MYSQL_DATABASE}
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql-data:/var/lib/mysql
+
+  # 2. SERVICIO DE LA API DE BACKEND
+  loan_backend_api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: loan-backend-api
+    restart: always
+    ports:
+      - "5000:8080"
+    
+    # --- INICIO DE LA MODIFICACIÓN ---
+    environment:
+      # (A) Variables para el script 'entrypoint.sh' (para la espera activa)
+      DB_HOST: "mysql_db" 
+      DB_PORT: "3306"
+
+      # (B) Variables para la API .NET
+      Authentication__SecretKey: ${JWT_SECRET_KEY}
+      
+      # (C) ¡CADENA DE CONEXIÓN! Usamos el nombre que tu código espera.
+      #     El host SIEMPRE debe ser el nombre del servicio: mysql_db
+      DB_CONNECTION_STRING: "Server=mysql_db;Port=3306;Database=${MYSQL_DATABASE};Uid=root;Pwd=${MYSQL_ROOT_PASSWORD};"
+      
+    depends_on:
+      - mysql_db
+
+volumes:
+  mysql-data:

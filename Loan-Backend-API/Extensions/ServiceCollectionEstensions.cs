@@ -73,7 +73,8 @@ namespace Loan_Backend_API.Extensions
             {
                 services.AddDbContext<LoanAppContext>(options =>
                 {
-                    var connectionString = configuration.GetConnectionString(SystemParameters.DatabaseMySqlConnectionstring);
+                    var connectionString = Environment.GetEnvironmentVariable("DB_CONNECTION_STRING") ??
+                        configuration.GetConnectionString(SystemParameters.DatabaseMySqlConnectionstring);
                     options.UseMySql(connectionString, ServerVersion.AutoDetect(connectionString));
 
                     options.UseSeeding((context, serviceProvider) =>
@@ -153,7 +154,7 @@ namespace Loan_Backend_API.Extensions
                             {
                                 Id = 1,
                                 Username = "Churumaju",
-                                Password = "123456789",
+                                Password = "AQAAAAIAAYagAAAAEKh1Z6iuP6r1XdLJV5TfDgIlrAbn3GRKTLLaeY7GCtrm/AWCG6i6dL25OFxqQ/09ZA==",
                                 Status = "Active",
                                 RolId = 1,
                                 LenderEmployeeId = 1,
@@ -237,7 +238,7 @@ namespace Loan_Backend_API.Extensions
                         {
                             Id = 1,
                             Username = "Churumaju",
-                            Password = "123456789",
+                            Password = "AQAAAAIAAYagAAAAEKh1Z6iuP6r1XdLJV5TfDgIlrAbn3GRKTLLaeY7GCtrm/AWCG6i6dL25OFxqQ/09ZA==",
                             Status = "Active",
                             RolId = 1,
                             LenderEmployeeId = 1,

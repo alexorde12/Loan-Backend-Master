@@ -2,6 +2,7 @@
 
   <PropertyGroup>
     <TargetFramework>net9.0</TargetFramework>
+	<OutputType>Exe</OutputType>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <RootNamespace>Loan_Backend_API</RootNamespace>
@@ -26,6 +27,12 @@
     <ProjectReference Include="..\Loan-Backend-DataAccess\Loan-Backend-DataAccess.csproj" />
     <ProjectReference Include="..\Loan-Backend-Models\Loan-Backend-Models.csproj" />
     <ProjectReference Include="..\Loan-Backend-Services\Loan-Backend-Services.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Update="Program.cs">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Compile>
   </ItemGroup>
 
 </Project>
