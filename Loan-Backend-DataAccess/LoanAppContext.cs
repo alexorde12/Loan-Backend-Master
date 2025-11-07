@@ -37,6 +37,8 @@ namespace Loan_Backend_DataAccess
         public DbSet<PaymentPlan> PaymentPlans { get; set; }
         public DbSet<Document> Documents { get; set; }
         public DbSet<LoanDocument> LoanDocuments { get; set; }
+        public DbSet<EmployeeRequest> EmployeeRequests { get; set; }
+
         #endregion
     }
 }

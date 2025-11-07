@@ -8,24 +8,6 @@ namespace Loan_Backend_DataAccess.Mappers
 {
     public static class UserMapperExtension
     {
-        public static User ToUserDbModel(this EmployeeRequestDto employeeRequestDto, Role role, LenderEmployee lenderEmployee)
-        {
-            return new User
-            {
-                Username = employeeRequestDto.Email,
-                Password = employeeRequestDto.Password,
-                Status = nameof(UserStatuses.Active),
-                RolId = role.Id,
-                Rol = role,
-                LenderEmployeeId = lenderEmployee.Id,
-                LenderEmployee = lenderEmployee,
-                CreatedDate = DateTime.Now,
-                CreatedUser = AuditHelper.DefineAuditUser(employeeRequestDto.User!),
-                ModifiedDate = DateTime.Now,
-                ModifiedUser = AuditHelper.DefineAuditUser(employeeRequestDto.User!)
-            };
-        }
-
         public static UserRequestDto ToUserRequestDtoModel(this User user)
         {
             return new UserRequestDto
@@ -33,6 +15,22 @@ namespace Loan_Backend_DataAccess.Mappers
                 Email = user.Username,
                 Password = user.Password,
                 Role = user.Rol?.Name
+            };
+        }
+
+        public static User ToUserDbModel(this EmployeeRequestDto employeeRequestDto, Role role, LenderEmployee lenderEmployee)
+        {
+            return new User
+            {
+                Username = employeeRequestDto.Email,
+                Password = employeeRequestDto.Password!,
+                Status = UserStatuses.Active.ToString(),
+                Rol = role,
+                LenderEmployee = lenderEmployee,
+                CreatedDate = DateTime.Now,
+                CreatedUser = AuditHelper.DefineAuditUser(employeeRequestDto.User!),
+                ModifiedDate = DateTime.Now,
+                ModifiedUser = AuditHelper.DefineAuditUser(employeeRequestDto.User!)
             };
         }
 

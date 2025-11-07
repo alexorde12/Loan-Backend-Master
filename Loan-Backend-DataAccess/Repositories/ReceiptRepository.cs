@@ -1,5 +1,6 @@
 ﻿using Loan_Backend_DataAccess.Repositories.Interfaces;
 using Loan_Backend_Models.Schema;
+using Loan_Backend_Models.Schema.Auth;
 using Microsoft.EntityFrameworkCore;
 
 namespace Loan_Backend_DataAccess.Repositories
@@ -22,8 +23,23 @@ namespace Loan_Backend_DataAccess.Repositories
 
         public async Task<Receipt> Update(Receipt receipt)
         {
-            context.Receipts.Update(receipt);
-            await context.SaveChangesAsync();
+            _ = await context.Receipts
+                .AsNoTracking()
+                .FirstOrDefaultAsync(u => u.Id == receipt.Id) ?? throw new KeyNotFoundException($"Receipt with ID {receipt.Id} not found.");
+
+            context.Receipts.Attach(receipt);
+            context.Entry(receipt).State = EntityState.Modified;
+
+            try
+            {
+                await context.SaveChangesAsync();
+            }
+            catch (DbUpdateException ex)
+            {
+                throw new InvalidOperationException(
+                    "An error ocurred saving changes in database.", ex);
+            }
+
             return receipt;
         }
     }

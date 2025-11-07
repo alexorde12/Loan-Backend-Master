@@ -34,10 +34,13 @@ namespace Loan_Backend_Models.Schema
 
         public long? LenderId { get; set; }
 
+        public long? UserId { get; set; }
 
+
+        [ForeignKey("UserId")]
+        public User? User { get; set; }
         [ForeignKey("LenderId")]
         public Lender? Lender { get; set; }
         public IEnumerable<LoanCustomer>? LoanCustomers { get; set; }
-        public User? User { get; set; }
     }
 }

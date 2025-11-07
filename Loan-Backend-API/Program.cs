@@ -111,7 +111,6 @@ app.UseHttpsRedirection();
 app.UseRouting();
 app.UseCors("AllowAllPolicy");
 var logger = app.Services.GetRequiredService<ILogger<Program>>();
-
 try
 {
     logger.LogInformation("Starting application. Trying to apply migrations...");

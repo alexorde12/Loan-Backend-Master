@@ -16,10 +16,10 @@ namespace Loan_Backend_Services
         IConfiguration configuration,
         IPasswordHasher<UserRequestDto> passwordHasher) : IAuthService
     {
-        private readonly string JwtSecretKey = configuration["Authentication:SecretKey"]!;
         public string GenerateJwtToken(string username, string role)
         {
-            var key = Encoding.UTF8.GetBytes(JwtSecretKey);
+            var jwtSecretKey = configuration["Authentication:SecretKey"]!;
+            var key = Encoding.UTF8.GetBytes(jwtSecretKey);
 
             var claims = new[]
             {

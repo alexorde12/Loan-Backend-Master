@@ -25,8 +25,23 @@ namespace Loan_Backend_DataAccess.Repositories
 
         public async Task<Role> Update(Role rol)
         {
-            context.Roles.Update(rol);
-            await context.SaveChangesAsync();
+            _ = await context.Roles
+                .AsNoTracking()
+                .FirstOrDefaultAsync(u => u.Id == rol.Id) ?? throw new KeyNotFoundException($"Role with ID {rol.Id} not found.");
+
+            context.Roles.Attach(rol);
+            context.Entry(rol).State = EntityState.Modified;
+
+            try
+            {
+                await context.SaveChangesAsync();
+            }
+            catch (DbUpdateException ex)
+            {
+                throw new InvalidOperationException(
+                    "An error ocurred saving changes in database.", ex);
+            }
+
             return rol;
         }
     }

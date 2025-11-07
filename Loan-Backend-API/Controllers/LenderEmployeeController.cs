@@ -13,14 +13,14 @@ namespace Loan_Backend_API.Controllers
     public class LenderEmployeeController(ILenderEmployeeService lenderEmployeeService,
         IValidator<EmployeeRequestDto> employeeRequestValidator) : ControllerBase
     {
-        [HttpPost("add")]
+        [HttpPost("addPartialEmployee")]
         public async Task<IActionResult> Add([FromBody] EmployeeRequestDto model)
         {
             await employeeRequestValidator.ValidateAndThrowAsync(model).ConfigureAwait(false);
 
             try
             {
-                var response = await lenderEmployeeService.AddEmployee(model).ConfigureAwait(false);
+                var response = await lenderEmployeeService.AddPartialEmployee(model).ConfigureAwait(false);
                 if (response == null)
                     return BadRequest(new { Message = "Unable to create employee." });
                 return Ok(response);

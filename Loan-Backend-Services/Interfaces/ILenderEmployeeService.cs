@@ -5,6 +5,7 @@ namespace Loan_Backend_Services.Interfaces
 {
     public interface ILenderEmployeeService
     {
-        Task<EmployeeResponseDto> AddEmployee(EmployeeRequestDto request);
+        Task<PartialEmployeeResponseDto> AddPartialEmployee(EmployeeRequestDto request);
+        Task<EmployeeResponseDto> AddEmployeeByLender(EmployeeRequestDto request);
     }
 }

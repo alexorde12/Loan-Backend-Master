@@ -5,6 +5,7 @@
         Active = 1,
         Inactive = 2,
         Suspended = 3,
-        Rejected = 4
+        Rejected = 4,
+        Pending = 5
     }
 }

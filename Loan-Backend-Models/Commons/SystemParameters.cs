@@ -13,6 +13,7 @@
         public static readonly string DefaultUser = "System";
 
         public static readonly long EmployeeRoleId = 2;
+        public static readonly long CompanyRoleId = 3;
         public static readonly long BaseUserRoleId = 4; 
     }
 }

@@ -38,8 +38,23 @@ namespace Loan_Backend_DataAccess.Repositories
 
         public async Task<User> Update(User user)
         {
-            context.Users.Update(user);
-            await context.SaveChangesAsync();
+            _ = await context.Users
+                .AsNoTracking() 
+                .FirstOrDefaultAsync(u => u.Id == user.Id) ?? throw new KeyNotFoundException($"User with ID {user.Id} not found.");
+            
+            context.Users.Attach(user);
+            context.Entry(user).State = EntityState.Modified;
+
+            try
+            {
+                await context.SaveChangesAsync();
+            }
+            catch (DbUpdateException ex)
+            {
+                throw new InvalidOperationException(
+                    "Ocurrió un error al guardar los cambios en la base de datos.", ex);
+            }
+
             return user;
         }
     }

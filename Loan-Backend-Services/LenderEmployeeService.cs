@@ -4,6 +4,7 @@ using Loan_Backend_DataAccess.Repositories.Interfaces.Auth;
 using Loan_Backend_Models.Commons;
 using Loan_Backend_Models.Dtos.Entities.Request;
 using Loan_Backend_Models.Dtos.Entities.Response;
+using Loan_Backend_Models.Schema.Auth;
 using Loan_Backend_Services.Interfaces;
 using Microsoft.AspNetCore.Identity;
 
@@ -12,21 +13,60 @@ namespace Loan_Backend_Services
     public class LenderEmployeeService(ILenderEmployeeRepository lenderEmployeeRepository,
         IUserRepository userRepository,
         IRolRepository roleRepository,
-        IPasswordHasher<EmployeeRequestDto> passwordHasher) : ILenderEmployeeService
+        IPasswordHasher<EmployeeRequestDto> passwordHasher,
+        ILenderRepository lenderRepository) : ILenderEmployeeService
     {
-        public async Task<EmployeeResponseDto> AddEmployee(EmployeeRequestDto request)
+        public async Task<PartialEmployeeResponseDto> AddPartialEmployee(EmployeeRequestDto request)
+        {
+            PartialEmployeeResponseDto response = null!;
+            var userToProcess = await userRepository.Get(request.Email);
+            Role? rolToAssign = await roleRepository.GetById(SystemParameters.EmployeeRoleId);
+
+            userToProcess!.Rol = rolToAssign;
+            userToProcess = await userRepository.Update(userToProcess);
+
+            var lenderRelated = await lenderRepository.GetById(request.LenderId);
+            var employeeEntity = request.ToEmployeeDbModel(false, lenderRelated!);
+            employeeEntity.User = userToProcess;
+            var employeeSavedEntity = await lenderEmployeeRepository.Add(employeeEntity);
+
+            if (employeeSavedEntity != null)
+            {
+                response = new PartialEmployeeResponseDto
+                {
+                    Name = employeeSavedEntity.Name,
+                    Lastname = employeeSavedEntity.Lastname,
+                    Username = userToProcess.Username,
+                    Role = userToProcess.Rol!.Name,
+                    Status = userToProcess.Status
+                };
+            }
+
+            return response;
+        }
+
+        public async Task<EmployeeResponseDto> AddEmployeeByLender(EmployeeRequestDto request)
         {
             EmployeeResponseDto response = null!;
 
-            var employeeEntity = request.ToEmployeeDbModel();
+            var lenderRelated = await lenderRepository.GetById(request.LenderId);
+            var employeeEntity = request.ToEmployeeDbModel(true, lenderRelated!);
             var employeeSavedEntity = await lenderEmployeeRepository.Add(employeeEntity);
 
-            var roleEntity = await roleRepository.GetById(SystemParameters.EmployeeRoleId);
-            string hashedPassword = passwordHasher.HashPassword(request, request.Password);
-            request.Password = hashedPassword;
-            var userEntity = request.ToUserDbModel(roleEntity!, employeeEntity!);
-
-            var userSavedEntity = await userRepository.Add(userEntity);
+            var userToProcess = await userRepository.Get(request.Email);
+            Role? rolToAssign = await roleRepository.GetById(SystemParameters.EmployeeRoleId);
+            if (userToProcess == null)
+            {
+                string hashedPassword = passwordHasher.HashPassword(request, request.Password);
+                request.Password = hashedPassword;
+                var userEntity = request.ToUserDbModel(rolToAssign!, employeeEntity!);
+                userToProcess = await userRepository.Add(userEntity);
+            }
+            else
+            {
+                userToProcess.Rol = rolToAssign;
+                userToProcess = await userRepository.Update(userToProcess);
+            }
 
             if (employeeSavedEntity != null)
             {
@@ -35,8 +75,8 @@ namespace Loan_Backend_Services
                     Id = employeeSavedEntity.Id,
                     Name = employeeSavedEntity.Name,
                     Lastname = employeeSavedEntity.Lastname,
-                    Username = userSavedEntity.Username,
-                    Role = roleEntity!.Name
+                    Username = userToProcess.Username,
+                    Role = userToProcess.Rol!.Name
                 };
             }
             return response;

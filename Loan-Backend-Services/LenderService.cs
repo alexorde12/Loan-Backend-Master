@@ -1,5 +1,7 @@
 ﻿using Loan_Backend_DataAccess.Mappers;
 using Loan_Backend_DataAccess.Repositories.Interfaces;
+using Loan_Backend_DataAccess.Repositories.Interfaces.Auth;
+using Loan_Backend_Models.Commons;
 using Loan_Backend_Models.Dtos.Entities.Request;
 using Loan_Backend_Models.Dtos.Entities.Response;
 using Loan_Backend_Services.Interfaces;
@@ -8,13 +10,18 @@ using Loan_Backend_Services.Interfaces.Auth;
 namespace Loan_Backend_Services
 {
     public class LenderService(ILenderRepository lenderRepository,
-        IUserService userService) : ILenderService
+        IUserService userService,
+        IRolRepository roleRepository,
+        IUserRepository userRepository) : ILenderService
     {
         public async Task<LenderResponseDto> AddLender(LenderRequestDto lenderRequest)
         {
             LenderResponseDto response = null!;
 
             var userRelated = await userService.GetUser(lenderRequest.Username);
+            var rolUpdatedEntity = await roleRepository.GetById(SystemParameters.CompanyRoleId);
+            userRelated!.Rol = rolUpdatedEntity;
+            await userRepository.Update(userRelated);
 
             if (userRelated == null)
                 return response;

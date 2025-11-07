@@ -86,23 +86,7 @@ namespace Loan_Backend_API.Extensions
                     {
                         var dbContext = (LoanAppContext)context;
 
-                        if (dbContext.Lenders.Any())
-                            return;
-
-                        dbContext.Lenders.Add(
-                            new Lender
-                            {
-                                Id = 1,
-                                RepresentativeName = "Principal Lender",
-                                Phone = "987654321",
-                                CreatedDate = DateTime.Now,
-                                CreatedUser = SystemParameters.DefaultUser,
-                                ModifiedDate = DateTime.Now,
-                                ModifiedUser = SystemParameters.DefaultUser
-                            }
-                        );
-
-
+                        
                         if (dbContext.Roles.Any())
                             return;
 
@@ -146,6 +130,43 @@ namespace Loan_Backend_API.Extensions
                         );
 
 
+                        if (dbContext.Users.Any())
+                            return;
+
+                        dbContext.Users.Add(
+                            new User
+                            {
+                                Id = 1,
+                                Username = "Churumaju",
+                                Password = "AQAAAAIAAYagAAAAEKh1Z6iuP6r1XdLJV5TfDgIlrAbn3GRKTLLaeY7GCtrm/AWCG6i6dL25OFxqQ/09ZA==",
+                                Status = "Active",
+                                RolId = 1,
+                                CreatedDate = DateTime.Now,
+                                CreatedUser = SystemParameters.DefaultUser,
+                                ModifiedDate = DateTime.Now,
+                                ModifiedUser = SystemParameters.DefaultUser
+                            }
+                        );
+
+
+                        if (dbContext.Lenders.Any())
+                            return;
+
+                        dbContext.Lenders.Add(
+                            new Lender
+                            {
+                                Id = 1,
+                                RepresentativeName = "Principal Lender",
+                                Phone = "987654321",
+                                UserId = 1,
+                                CreatedDate = DateTime.Now,
+                                CreatedUser = SystemParameters.DefaultUser,
+                                ModifiedDate = DateTime.Now,
+                                ModifiedUser = SystemParameters.DefaultUser
+                            }
+                        );
+
+
                         if (dbContext.LenderEmployees.Any())
                             return;
 
@@ -159,27 +180,8 @@ namespace Loan_Backend_API.Extensions
                                 Phone = "555-1234",
                                 Email = "jdoe@domain.com",
                                 LenderId = 1,
+                                UserId = 1,
                                 Status = UserStatuses.Active.ToString(),
-                                CreatedDate = DateTime.Now,
-                                CreatedUser = SystemParameters.DefaultUser,
-                                ModifiedDate = DateTime.Now,
-                                ModifiedUser = SystemParameters.DefaultUser
-                            }
-                        );
-
-
-                        if (dbContext.Users.Any())
-                            return;
-
-                        dbContext.Users.Add(
-                            new User
-                            {
-                                Id = 1,
-                                Username = "Churumaju",
-                                Password = "AQAAAAIAAYagAAAAEKh1Z6iuP6r1XdLJV5TfDgIlrAbn3GRKTLLaeY7GCtrm/AWCG6i6dL25OFxqQ/09ZA==",
-                                Status = "Active",
-                                RolId = 1,
-                                LenderEmployeeId = 1,
                                 CreatedDate = DateTime.Now,
                                 CreatedUser = SystemParameters.DefaultUser,
                                 ModifiedDate = DateTime.Now,
@@ -193,20 +195,6 @@ namespace Loan_Backend_API.Extensions
                     options.UseAsyncSeeding(async (context, serviceProvider, cancellationToken) =>
                     {
                         var dbContext = (LoanAppContext)context;
-
-                        if (await dbContext.Lenders.AnyAsync(cancellationToken))
-                            return;
-
-                        await dbContext.Lenders.AddAsync(new Lender
-                        {
-                            Id = 1,
-                            RepresentativeName = "Principal Lender",
-                            Phone = "987654321",
-                            CreatedDate = DateTime.Now,
-                            CreatedUser = SystemParameters.DefaultUser,
-                            ModifiedDate = DateTime.Now,
-                            ModifiedUser = SystemParameters.DefaultUser
-                        }, cancellationToken);
 
 
                         if (await dbContext.Roles.AnyAsync(cancellationToken))
@@ -250,6 +238,39 @@ namespace Loan_Backend_API.Extensions
                             });
 
 
+                        if (await dbContext.Users.AnyAsync(cancellationToken))
+                            return;
+
+                        await dbContext.Users.AddAsync(new User
+                        {
+                            Id = 1,
+                            Username = "Churumaju",
+                            Password = "AQAAAAIAAYagAAAAEKh1Z6iuP6r1XdLJV5TfDgIlrAbn3GRKTLLaeY7GCtrm/AWCG6i6dL25OFxqQ/09ZA==",
+                            Status = "Active",
+                            RolId = 1,
+                            CreatedDate = DateTime.Now,
+                            CreatedUser = SystemParameters.DefaultUser,
+                            ModifiedDate = DateTime.Now,
+                            ModifiedUser = SystemParameters.DefaultUser
+                        }, cancellationToken);
+
+
+                        if (await dbContext.Lenders.AnyAsync(cancellationToken))
+                            return;
+
+                        await dbContext.Lenders.AddAsync(new Lender
+                        {
+                            Id = 1,
+                            RepresentativeName = "Principal Lender",
+                            Phone = "987654321",
+                            UserId = 1,
+                            CreatedDate = DateTime.Now,
+                            CreatedUser = SystemParameters.DefaultUser,
+                            ModifiedDate = DateTime.Now,
+                            ModifiedUser = SystemParameters.DefaultUser
+                        }, cancellationToken);
+
+
                         if (await dbContext.LenderEmployees.AnyAsync(cancellationToken))
                             return;
 
@@ -263,24 +284,7 @@ namespace Loan_Backend_API.Extensions
                             Email = "jdoe@domain.com",
                             Status = UserStatuses.Active.ToString(),
                             LenderId = 1,
-                            CreatedDate = DateTime.Now,
-                            CreatedUser = SystemParameters.DefaultUser,
-                            ModifiedDate = DateTime.Now,
-                            ModifiedUser = SystemParameters.DefaultUser
-                        }, cancellationToken);
-
-
-                        if (await dbContext.Users.AnyAsync(cancellationToken))
-                            return;
-
-                        await dbContext.Users.AddAsync(new User
-                        {
-                            Id = 1,
-                            Username = "Churumaju",
-                            Password = "AQAAAAIAAYagAAAAEKh1Z6iuP6r1XdLJV5TfDgIlrAbn3GRKTLLaeY7GCtrm/AWCG6i6dL25OFxqQ/09ZA==",
-                            Status = "Active",
-                            RolId = 1,
-                            LenderEmployeeId = 1,
+                            UserId = 1,
                             CreatedDate = DateTime.Now,
                             CreatedUser = SystemParameters.DefaultUser,
                             ModifiedDate = DateTime.Now,

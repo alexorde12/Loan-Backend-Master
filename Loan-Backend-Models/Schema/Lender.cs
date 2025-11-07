@@ -21,6 +21,7 @@ namespace Loan_Backend_Models.Schema
 
 
         public IEnumerable<LenderEmployee>? LenderEmployees { get; set; }
+        [ForeignKey("UserId")]
         public User? User { get; set; }
     }
 }

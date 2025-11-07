@@ -1,5 +1,7 @@
 ﻿using Loan_Backend_DataAccess.Repositories.Interfaces;
 using Loan_Backend_Models.Schema;
+using Loan_Backend_Models.Schema.Auth;
+using Microsoft.EntityFrameworkCore;
 
 namespace Loan_Backend_DataAccess.Repositories
 {
@@ -30,8 +32,23 @@ namespace Loan_Backend_DataAccess.Repositories
 
         public async Task<Document> Update(Document document)
         {
-            context.Documents.Update(document);
-            await context.SaveChangesAsync();
+            _ = await context.Documents
+                .AsNoTracking()
+                .FirstOrDefaultAsync(u => u.Id == document.Id) ?? throw new KeyNotFoundException($"Document with ID {document.Id} not found.");
+
+            context.Documents.Attach(document);
+            context.Entry(document).State = EntityState.Modified;
+
+            try
+            {
+                await context.SaveChangesAsync();
+            }
+            catch (DbUpdateException ex)
+            {
+                throw new InvalidOperationException(
+                    "An error ocurred saving changes in database.", ex);
+            }
+
             return document;
         }
     }

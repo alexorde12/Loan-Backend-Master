@@ -14,6 +14,6 @@ namespace Loan_Backend_Models.Schema.Auth
         public required string Name { get; set; }
 
 
-        public User? User { get; set; }
+        public ICollection<User>? Users { get; set; } = [];
     }
 }
