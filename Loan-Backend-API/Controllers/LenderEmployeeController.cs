@@ -21,7 +21,8 @@ namespace Loan_Backend_API.Controllers
             try
             {
                 var response = await lenderEmployeeService.AddEmployee(model).ConfigureAwait(false);
-
+                if (response == null)
+                    return BadRequest(new { Message = "Unable to create employee." });
                 return Ok(response);
             }
             catch (Exception ex)

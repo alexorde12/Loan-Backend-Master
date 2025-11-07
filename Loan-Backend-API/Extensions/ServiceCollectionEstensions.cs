@@ -6,6 +6,7 @@ using Loan_Backend_DataAccess.Repositories.Interfaces;
 using Loan_Backend_DataAccess.Repositories.Interfaces.Auth;
 using Loan_Backend_Models.Commons;
 using Loan_Backend_Models.Dtos.Entities.Request;
+using Loan_Backend_Models.Enums;
 using Loan_Backend_Models.Schema;
 using Loan_Backend_Models.Schema.Auth;
 using Loan_Backend_Services;
@@ -45,6 +46,7 @@ namespace Loan_Backend_API.Extensions
             services.AddTransient<IPaymentService, PaymentService>();
             services.AddTransient<IAuthService, AuthService>();
             services.AddTransient<ITokenService, TokenService>();
+            services.AddTransient<ILenderService, LenderService>();
         }
 
         public static void RegisterValidators(this IServiceCollection services)
@@ -53,11 +55,14 @@ namespace Loan_Backend_API.Extensions
             services.AddTransient<IValidator<EmployeeRequestDto>, EmployeeRequestValidator>();
             services.AddTransient<IValidator<PaymentRequestDto>, PaymentRequestValidator>();
             services.AddTransient<IValidator<LoanRequestDto>, LoanRequestValidator>();
+            services.AddTransient<IValidator<UserRequestDto>, UserRequestValidator>();
+            services.AddTransient<IValidator<LenderRequestDto>, LenderRequestValidator>();
         }
 
         public static void RegisterHelpers(this IServiceCollection services)
         {
             services.AddScoped<IPasswordHasher<EmployeeRequestDto>, PasswordHasher<EmployeeRequestDto>>();
+            services.AddScoped<IPasswordHasher<UserRequestDto>, PasswordHasher<UserRequestDto>>();
         }
 
         public static void RegisterDatabase(this IServiceCollection services, IConfigurationRoot configuration)
@@ -119,6 +124,24 @@ namespace Loan_Backend_API.Extensions
                                 CreatedUser = SystemParameters.DefaultUser,
                                 ModifiedDate = DateTime.Now,
                                 ModifiedUser = SystemParameters.DefaultUser
+                            },
+                            new Role
+                            {
+                                Id = 3,
+                                Name = "Company",
+                                CreatedDate = DateTime.Now,
+                                CreatedUser = SystemParameters.DefaultUser,
+                                ModifiedDate = DateTime.Now,
+                                ModifiedUser = SystemParameters.DefaultUser
+                            },
+                            new Role
+                            {
+                                Id = 4,
+                                Name = "BaseUser",
+                                CreatedDate = DateTime.Now,
+                                CreatedUser = SystemParameters.DefaultUser,
+                                ModifiedDate = DateTime.Now,
+                                ModifiedUser = SystemParameters.DefaultUser
                             }
                         );
 
@@ -135,9 +158,8 @@ namespace Loan_Backend_API.Extensions
                                 Address = "123 Main St",
                                 Phone = "555-1234",
                                 Email = "jdoe@domain.com",
-                                TotalCashAvalaible = 1000000,
-                                TotalProfitabiility = 0,
                                 LenderId = 1,
+                                Status = UserStatuses.Active.ToString(),
                                 CreatedDate = DateTime.Now,
                                 CreatedUser = SystemParameters.DefaultUser,
                                 ModifiedDate = DateTime.Now,
@@ -207,7 +229,25 @@ namespace Loan_Backend_API.Extensions
                             CreatedUser = SystemParameters.DefaultUser,
                             ModifiedDate = DateTime.Now,
                             ModifiedUser = SystemParameters.DefaultUser
-                        });
+                        },
+                        new Role
+                            {
+                                Id = 3,
+                                Name = "Company",
+                                CreatedDate = DateTime.Now,
+                                CreatedUser = SystemParameters.DefaultUser,
+                                ModifiedDate = DateTime.Now,
+                                ModifiedUser = SystemParameters.DefaultUser
+                            },
+                            new Role
+                            {
+                                Id = 4,
+                                Name = "BaseUser",
+                                CreatedDate = DateTime.Now,
+                                CreatedUser = SystemParameters.DefaultUser,
+                                ModifiedDate = DateTime.Now,
+                                ModifiedUser = SystemParameters.DefaultUser
+                            });
 
 
                         if (await dbContext.LenderEmployees.AnyAsync(cancellationToken))
@@ -221,8 +261,7 @@ namespace Loan_Backend_API.Extensions
                             Address = "123 Main St",
                             Phone = "555-1234",
                             Email = "jdoe@domain.com",
-                            TotalCashAvalaible = 1000000,
-                            TotalProfitabiility = 0,
+                            Status = UserStatuses.Active.ToString(),
                             LenderId = 1,
                             CreatedDate = DateTime.Now,
                             CreatedUser = SystemParameters.DefaultUser,

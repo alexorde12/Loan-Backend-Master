@@ -8,7 +8,15 @@ namespace Loan_Backend_DataAccess.Repositories
         public async Task<Lender> Add(Lender lender)
         {
             context.Lenders.Add(lender);
-            await context.SaveChangesAsync();
+            try
+            {
+                await context.SaveChangesAsync();
+            }
+            catch (Exception ex)
+            {
+
+                throw;
+            }
             return lender;
         }
 

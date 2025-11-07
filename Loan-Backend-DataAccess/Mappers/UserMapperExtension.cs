@@ -26,18 +26,31 @@ namespace Loan_Backend_DataAccess.Mappers
             };
         }
 
-        public static EmployeeRequestDto ToEmployeeRequestDtoModel(this User user)
+        public static UserRequestDto ToUserRequestDtoModel(this User user)
         {
-            return new EmployeeRequestDto
+            return new UserRequestDto
             {
-                Name = user.LenderEmployee!.Name,
-                Lastname = user.LenderEmployee.Lastname,
-                Address = user.LenderEmployee.Address,
-                Phone = user.LenderEmployee.Phone,
                 Email = user.Username,
                 Password = user.Password,
-                TotalCashAvalaible = user.LenderEmployee.TotalCashAvalaible,
-                Lender_Id = user.LenderEmployee.LenderId
+                Role = user.Rol?.Name
+            };
+        }
+
+        public static User ToUserDbModel(this UserRequestDto request, Role role)
+        {
+            if (request == null)
+                return null!;
+
+            return new User
+            {
+                Username = request.Email,
+                Password = request.Password,
+                Status = UserStatuses.Active.ToString(),
+                Rol = role,
+                CreatedDate = DateTime.Now,
+                CreatedUser = AuditHelper.DefineAuditUser(request.User!),
+                ModifiedDate = DateTime.Now,
+                ModifiedUser = AuditHelper.DefineAuditUser(request.User!)
             };
         }
     }

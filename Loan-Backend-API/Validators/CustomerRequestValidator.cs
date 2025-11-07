@@ -1,6 +1,6 @@
 ﻿using FluentValidation;
 using FluentValidation.Results;
-using Loan_Backend_Models.Commons;
+using Loan_Backend_Models.Commons.EntitiesErrorMessages;
 using Loan_Backend_Models.Dtos.Entities.Request;
 
 namespace Loan_Backend_API.Validators

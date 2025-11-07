@@ -12,8 +12,8 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace Loan_Backend_DataAccess.Migrations
 {
     [DbContext(typeof(LoanAppContext))]
-    [Migration("20251030004702_PasswordLengthChangeInTableUser")]
-    partial class PasswordLengthChangeInTableUser
+    [Migration("20251106200300_InitialMigration")]
+    partial class InitialMigration
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -102,7 +102,7 @@ namespace Loan_Backend_DataAccess.Migrations
                         .IsRequired()
                         .HasColumnType("longtext");
 
-                    b.Property<long>("LenderEmployeeId")
+                    b.Property<long?>("LenderEmployeeId")
                         .HasColumnType("bigint");
 
                     b.Property<DateTime>("ModifiedDate")
@@ -336,7 +336,7 @@ namespace Loan_Backend_DataAccess.Migrations
                         .HasMaxLength(50)
                         .HasColumnType("varchar(50)");
 
-                    b.Property<long>("LenderId")
+                    b.Property<long?>("LenderId")
                         .HasColumnType("bigint");
 
                     b.Property<DateTime>("ModifiedDate")
@@ -355,10 +355,14 @@ namespace Loan_Backend_DataAccess.Migrations
                         .HasMaxLength(15)
                         .HasColumnType("varchar(15)");
 
-                    b.Property<decimal>("TotalCashAvalaible")
+                    b.Property<string>("Status")
+                        .IsRequired()
+                        .HasColumnType("longtext");
+
+                    b.Property<decimal?>("TotalCashAvalaible")
                         .HasColumnType("decimal(65,30)");
 
-                    b.Property<decimal>("TotalProfitabiility")
+                    b.Property<decimal?>("TotalProfitabiility")
                         .HasColumnType("decimal(65,30)");
 
                     b.HasKey("Id");
@@ -619,9 +623,7 @@ namespace Loan_Backend_DataAccess.Migrations
                 {
                     b.HasOne("Loan_Backend_Models.Schema.LenderEmployee", "LenderEmployee")
                         .WithOne("User")
-                        .HasForeignKey("Loan_Backend_Models.Schema.Auth.User", "LenderEmployeeId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
+                        .HasForeignKey("Loan_Backend_Models.Schema.Auth.User", "LenderEmployeeId");
 
                     b.HasOne("Loan_Backend_Models.Schema.Auth.Role", "Rol")
                         .WithOne("User")
@@ -645,9 +647,7 @@ namespace Loan_Backend_DataAccess.Migrations
                 {
                     b.HasOne("Loan_Backend_Models.Schema.Lender", "Lender")
                         .WithMany("LenderEmployees")
-                        .HasForeignKey("LenderId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
+                        .HasForeignKey("LenderId");
 
                     b.Navigation("Lender");
                 });

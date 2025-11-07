@@ -1,4 +1,4 @@
-﻿namespace Loan_Backend_Models.Commons
+﻿namespace Loan_Backend_Models.Commons.EntitiesErrorMessages
 {
     public static class CustomerRequestErrorMessages
     {

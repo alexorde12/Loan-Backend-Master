@@ -173,9 +173,11 @@ namespace Loan_Backend_DataAccess.Migrations
                         .Annotation("MySql:CharSet", "utf8mb4"),
                     Email = table.Column<string>(type: "varchar(100)", maxLength: 100, nullable: false)
                         .Annotation("MySql:CharSet", "utf8mb4"),
-                    TotalCashAvalaible = table.Column<decimal>(type: "decimal(65,30)", nullable: false),
-                    TotalProfitabiility = table.Column<decimal>(type: "decimal(65,30)", nullable: false),
-                    LenderId = table.Column<long>(type: "bigint", nullable: false),
+                    TotalCashAvalaible = table.Column<decimal>(type: "decimal(65,30)", nullable: true),
+                    TotalProfitabiility = table.Column<decimal>(type: "decimal(65,30)", nullable: true),
+                    Status = table.Column<string>(type: "longtext", nullable: false)
+                        .Annotation("MySql:CharSet", "utf8mb4"),
+                    LenderId = table.Column<long>(type: "bigint", nullable: true),
                     CreatedDate = table.Column<DateTime>(type: "datetime(6)", nullable: false),
                     CreatedUser = table.Column<string>(type: "longtext", nullable: false)
                         .Annotation("MySql:CharSet", "utf8mb4"),
@@ -190,8 +192,7 @@ namespace Loan_Backend_DataAccess.Migrations
                         name: "FK_LenderEmployees_Lenders_LenderId",
                         column: x => x.LenderId,
                         principalTable: "Lenders",
-                        principalColumn: "Id",
-                        onDelete: ReferentialAction.Cascade);
+                        principalColumn: "Id");
                 })
                 .Annotation("MySql:CharSet", "utf8mb4");
 
@@ -282,12 +283,12 @@ namespace Loan_Backend_DataAccess.Migrations
                         .Annotation("MySql:ValueGenerationStrategy", MySqlValueGenerationStrategy.IdentityColumn),
                     Username = table.Column<string>(type: "varchar(50)", maxLength: 50, nullable: false)
                         .Annotation("MySql:CharSet", "utf8mb4"),
-                    Password = table.Column<string>(type: "varchar(50)", maxLength: 50, nullable: false)
+                    Password = table.Column<string>(type: "varchar(100)", maxLength: 100, nullable: false)
                         .Annotation("MySql:CharSet", "utf8mb4"),
                     Status = table.Column<string>(type: "varchar(10)", maxLength: 10, nullable: false)
                         .Annotation("MySql:CharSet", "utf8mb4"),
                     RolId = table.Column<long>(type: "bigint", nullable: false),
-                    LenderEmployeeId = table.Column<long>(type: "bigint", nullable: false),
+                    LenderEmployeeId = table.Column<long>(type: "bigint", nullable: true),
                     CreatedDate = table.Column<DateTime>(type: "datetime(6)", nullable: false),
                     CreatedUser = table.Column<string>(type: "longtext", nullable: false)
                         .Annotation("MySql:CharSet", "utf8mb4"),
@@ -302,8 +303,7 @@ namespace Loan_Backend_DataAccess.Migrations
                         name: "FK_Users_LenderEmployees_LenderEmployeeId",
                         column: x => x.LenderEmployeeId,
                         principalTable: "LenderEmployees",
-                        principalColumn: "Id",
-                        onDelete: ReferentialAction.Cascade);
+                        principalColumn: "Id");
                     table.ForeignKey(
                         name: "FK_Users_Roles_RolId",
                         column: x => x.RolId,

@@ -26,11 +26,13 @@ namespace Loan_Backend_Models.Schema
         [StringLength(100)]
         public required string Email { get; set; }
 
-        public decimal TotalCashAvalaible { get; set; }
+        public decimal? TotalCashAvalaible { get; set; }
 
-        public decimal TotalProfitabiility { get; set; }
+        public decimal? TotalProfitabiility { get; set; }
 
-        public long LenderId { get; set; }
+        public required string Status { get; set; }
+
+        public long? LenderId { get; set; }
 
 
         [ForeignKey("LenderId")]

@@ -1,6 +1,6 @@
 ﻿using FluentValidation;
 using FluentValidation.Results;
-using Loan_Backend_Models.Commons;
+using Loan_Backend_Models.Commons.EntitiesErrorMessages;
 using Loan_Backend_Models.Dtos.Entities.Request;
 
 namespace Loan_Backend_API.Validators
@@ -24,14 +24,6 @@ namespace Loan_Backend_API.Validators
             RuleFor(x => x.Phone)
                 .Must(x => !string.IsNullOrEmpty(x))
                 .WithMessage(EmployeeRequestErrorMessages.Phone);
-
-            RuleFor(x => x.TotalCashAvalaible)
-                .Must(x => x > 0)
-                .WithMessage(EmployeeRequestErrorMessages.TotalCashAvalaible);
-
-            RuleFor(x => x.Lender_Id)
-                .Must(x => x > 0)
-                .WithMessage(EmployeeRequestErrorMessages.Lender);
         }
 
         protected override bool PreValidate(ValidationContext<EmployeeRequestDto> context, ValidationResult result)

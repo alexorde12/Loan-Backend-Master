@@ -31,7 +31,7 @@ namespace Loan_Backend_API.Controllers
 
             var userId = userInfo.Email;
 
-            var accessToken = authService.GenerateJwtToken(model.Username, "Superadmin");
+            var accessToken = authService.GenerateJwtToken(model.Username, userInfo.Role!);
 
             var refreshToken = authService.GenerateRefreshToken();
 

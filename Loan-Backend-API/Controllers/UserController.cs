@@ -1,6 +1,9 @@
-﻿using Loan_Backend_DataAccess.Repositories.Interfaces.Auth;
+﻿using FluentValidation;
+using Loan_Backend_DataAccess.Repositories.Interfaces.Auth;
 using Loan_Backend_Models.Commons;
+using Loan_Backend_Models.Dtos.Entities.Request;
 using Loan_Backend_Models.Enums;
+using Loan_Backend_Services.Interfaces.Auth;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Swashbuckle.AspNetCore.Annotations;
@@ -9,12 +12,34 @@ namespace Loan_Backend_API.Controllers
 {
     [ApiController]
     [Route(SystemParameters.EndpointsPrefix)]
-    public class UserController(IUserRepository userRepository) : ControllerBase
+    public class UserController(IValidator<UserRequestDto> userRequestValidator,
+        IUserService userService) : ControllerBase
     {
+        [AllowAnonymous]
+        [HttpPost]
+        [SwaggerOperation(Summary = "Create a new User", Description = "Allow create a new user in the system")]
+        [ProducesResponseType(StatusCodes.Status200OK)]
+        [ProducesResponseType(StatusCodes.Status400BadRequest)]
+        public async Task<IActionResult> Add([FromBody] UserRequestDto request)
+        {
+            await userRequestValidator.ValidateAndThrowAsync(request).ConfigureAwait(false);
+
+            try
+            {
+                var response = await userService.AddUser(request).ConfigureAwait(false);
+
+                return Ok(response);
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(500, new { Message = "Internal server error.", Details = ex.Message });
+            }
+        }
+
         [Authorize]
         [HttpGet("UserStatus")]
         [SwaggerOperation(Summary = "Get a User status", Description = "Allow get the user status")]
-        [ProducesResponseType(StatusCodes.Status200OK)]
+        [ProducesResponseType(typeof(object), StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status404NotFound)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
         public IActionResult GetUserStatus(long userId)
@@ -26,30 +51,6 @@ namespace Loan_Backend_API.Controllers
             {
                 status = UserStatuses.Active
             });
-        }
-
-        [HttpGet("users")]
-        [Authorize]
-        public async Task<IActionResult> GetPublicData()
-        {
-            var userCreated = await userRepository.Get("Churumaju");
-            
-            if (userCreated == null)
-                return BadRequest(new { Message = "User not found." });
-
-            return Ok(new UserResponseDto
-            {
-                Username = userCreated?.Username,
-                Email = userCreated?.LenderEmployee?.Email,
-                Role = userCreated?.Rol?.Name
-            });
-        }
-
-        internal class UserResponseDto
-        {
-            public string? Username { get; set; }
-            public string? Email { get; set; }
-            public string? Role { get; set; }
         }
     }
 }

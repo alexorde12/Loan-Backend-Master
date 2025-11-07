@@ -1,4 +1,5 @@
 ﻿using Loan_Backend_Models.Commons;
+using Loan_Backend_Models.Schema.Auth;
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 
@@ -16,7 +17,10 @@ namespace Loan_Backend_Models.Schema
         [StringLength(15)]
         public required string Phone { get; set; }
 
+        public long? UserId { get; set; }
+
 
         public IEnumerable<LenderEmployee>? LenderEmployees { get; set; }
+        public User? User { get; set; }
     }
 }

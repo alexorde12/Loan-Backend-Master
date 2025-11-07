@@ -14,7 +14,7 @@ namespace Loan_Backend_Services
 {
     public class AuthService(IUserService userService,
         IConfiguration configuration,
-        IPasswordHasher<EmployeeRequestDto> passwordHasher) : IAuthService
+        IPasswordHasher<UserRequestDto> passwordHasher) : IAuthService
     {
         private readonly string JwtSecretKey = configuration["Authentication:SecretKey"]!;
         public string GenerateJwtToken(string username, string role)
@@ -59,11 +59,11 @@ namespace Loan_Backend_Services
             return Convert.ToBase64String(randomNumber);
         }
 
-        public bool VerifyPassword(EmployeeRequestDto employee, string incomingPassword)
+        public bool VerifyPassword(UserRequestDto userRequest, string incomingPassword)
         {
             var passwordVerificationResult = passwordHasher.VerifyHashedPassword(
-                employee,
-                employee.Password,
+                userRequest,
+                userRequest.Password,
                 incomingPassword
             );
 
@@ -71,13 +71,13 @@ namespace Loan_Backend_Services
                 passwordVerificationResult == PasswordVerificationResult.SuccessRehashNeeded;
         }
 
-        public async Task<EmployeeRequestDto> VerifyUserInformation(LoginRequestDto loginRequestDto)
+        public async Task<UserRequestDto> VerifyUserInformation(LoginRequestDto loginRequestDto)
         {
             var userLoginInfo = await userService.GetUser(loginRequestDto.Username);
             if (userLoginInfo == null)
                 return null!;
 
-            return userLoginInfo.ToEmployeeRequestDtoModel();
+            return userLoginInfo.ToUserRequestDtoModel();
         }
     }
 }

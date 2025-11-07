@@ -10,7 +10,6 @@ using Microsoft.AspNetCore.Identity;
 namespace Loan_Backend_Services
 {
     public class LenderEmployeeService(ILenderEmployeeRepository lenderEmployeeRepository,
-        ILenderRepository lenderRepository,
         IUserRepository userRepository,
         IRolRepository roleRepository,
         IPasswordHasher<EmployeeRequestDto> passwordHasher) : ILenderEmployeeService
@@ -19,9 +18,8 @@ namespace Loan_Backend_Services
         {
             EmployeeResponseDto response = null!;
 
-            var lender = await lenderRepository.GetById(request.Lender_Id);
-            var employeeEntity = request.ToEmployeeDbModel(lender!);
-            var lenderSavedEntity = await lenderEmployeeRepository.Add(employeeEntity);
+            var employeeEntity = request.ToEmployeeDbModel();
+            var employeeSavedEntity = await lenderEmployeeRepository.Add(employeeEntity);
 
             var roleEntity = await roleRepository.GetById(SystemParameters.EmployeeRoleId);
             string hashedPassword = passwordHasher.HashPassword(request, request.Password);
@@ -30,13 +28,13 @@ namespace Loan_Backend_Services
 
             var userSavedEntity = await userRepository.Add(userEntity);
 
-            if (lenderSavedEntity != null)
+            if (employeeSavedEntity != null)
             {
                 response = new EmployeeResponseDto
                 {
-                    Id = lenderSavedEntity.Id,
-                    Name = lenderSavedEntity.Name,
-                    Lastname = lenderSavedEntity.Lastname,
+                    Id = employeeSavedEntity.Id,
+                    Name = employeeSavedEntity.Name,
+                    Lastname = employeeSavedEntity.Lastname,
                     Username = userSavedEntity.Username,
                     Role = roleEntity!.Name
                 };

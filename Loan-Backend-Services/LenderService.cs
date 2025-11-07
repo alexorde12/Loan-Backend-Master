@@ -1,0 +1,36 @@
+﻿using Loan_Backend_DataAccess.Mappers;
+using Loan_Backend_DataAccess.Repositories.Interfaces;
+using Loan_Backend_Models.Dtos.Entities.Request;
+using Loan_Backend_Models.Dtos.Entities.Response;
+using Loan_Backend_Services.Interfaces;
+using Loan_Backend_Services.Interfaces.Auth;
+
+namespace Loan_Backend_Services
+{
+    public class LenderService(ILenderRepository lenderRepository,
+        IUserService userService) : ILenderService
+    {
+        public async Task<LenderResponseDto> AddLender(LenderRequestDto lenderRequest)
+        {
+            LenderResponseDto response = null!;
+
+            var userRelated = await userService.GetUser(lenderRequest.Username);
+
+            if (userRelated == null)
+                return response;
+
+            var lenderEntity = lenderRequest.ToLenderDbModel(userRelated);
+            var lenderSavedEntity = await lenderRepository.Add(lenderEntity);
+
+            if (lenderSavedEntity != null)
+            {
+                response = new LenderResponseDto
+                {
+                    Username = userRelated.Username!,
+                    Message = "Lender created successfully"
+                };
+            }
+            return response;
+        }
+    }
+}

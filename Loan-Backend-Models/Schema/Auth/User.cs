@@ -21,12 +21,13 @@ namespace Loan_Backend_Models.Schema.Auth
 
         public long RolId { get; set; }
 
-        public long LenderEmployeeId { get; set; }
+        public long? LenderEmployeeId { get; set; }
 
 
         [ForeignKey("RolId")]
         public Role? Rol { get; set; }
         [ForeignKey("LenderEmployeeId")]
         public LenderEmployee? LenderEmployee { get; set; }
+        public Lender? Lender { get; set; }
     }
 }
