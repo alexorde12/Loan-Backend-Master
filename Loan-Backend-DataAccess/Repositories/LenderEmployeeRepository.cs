@@ -25,6 +25,7 @@ namespace Loan_Backend_DataAccess.Repositories
         {
             return await context.LenderEmployees
                 .Include(x => x.User)
+                .Include(x => x.Lender)
                 .FirstOrDefaultAsync(x => x.Id == id);
         }
 

@@ -7,5 +7,8 @@
         public required string Username { get; set; }
         public required string Role { get; set; }
         public required string Status { get; set; }
+        public long EmployeeRequestId { get; set; }
+        public  string? EmployeeRequestStatus { get; set; }
+        public string? EmployeeRequestResponse { get; set; }
     }
 }

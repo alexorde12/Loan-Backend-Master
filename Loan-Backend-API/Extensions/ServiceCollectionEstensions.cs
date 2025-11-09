@@ -35,6 +35,7 @@ namespace Loan_Backend_API.Extensions
             services.AddTransient<ILoanCustomerRepository, LoanCustomerRepository>();
             services.AddTransient<IDocumentRepository, DocumentRepository>();
             services.AddTransient<ILoanDocumentRepository, LoanDocumentRepository>();
+            services.AddTransient<IEmployeeRequestRepository, EmployeeRequestRepository>();
         }
 
         public static void RegisterServices(this IServiceCollection services)
@@ -47,6 +48,7 @@ namespace Loan_Backend_API.Extensions
             services.AddTransient<IAuthService, AuthService>();
             services.AddTransient<ITokenService, TokenService>();
             services.AddTransient<ILenderService, LenderService>();
+            services.AddTransient<IEmployeeRequestService, EmployeeRequestService>();
         }
 
         public static void RegisterValidators(this IServiceCollection services)

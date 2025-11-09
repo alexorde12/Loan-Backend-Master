@@ -14,7 +14,8 @@ namespace Loan_Backend_API.Controllers
     public class LenderController(ILenderService lenderService,
         IValidator<LenderRequestDto> lenderRequestValidator,
         IValidator<EmployeeRequestDto> employeeRequestValidator,
-        ILenderEmployeeService employeeService) : ControllerBase
+        ILenderEmployeeService employeeService,
+        IEmployeeRequestService employeeRequestService) : ControllerBase
     {
         [HttpPost("add")]
         [SwaggerOperation(Summary = "Create a new Company", Description = "Allow create a new company in the system")]
@@ -51,6 +52,52 @@ namespace Loan_Backend_API.Controllers
                 var response = await employeeService.AddEmployeeByLender(request).ConfigureAwait(false);
                 if (response == null)
                     return BadRequest(new { Message = "Unable to create employee." });
+                return Ok(response);
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(500, new { Message = "Internal server error.", Details = ex.Message });
+            }
+        }
+
+        [HttpPost("getRequests")]
+        [SwaggerOperation(Summary = "Get pending requests to be processed", Description = "Allow get all the pending request in order to approve them.")]
+        [ProducesResponseType(StatusCodes.Status200OK)]
+        [ProducesResponseType(StatusCodes.Status400BadRequest)]
+        [ProducesResponseType(StatusCodes.Status500InternalServerError)]
+        public async Task<IActionResult> GetRequests(long lenderId)
+        {
+            if (lenderId <= 0)
+                return BadRequest(new { Message = "Invalid lender ID." });
+
+            try
+            {
+                var response = await employeeRequestService.GetAllEmployeeRequestsByLender(lenderId).ConfigureAwait(false);
+                if (response.Count == 0)
+                    return Ok(new { Message = "No Pending requests now." });
+                return Ok(response);
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(500, new { Message = "Internal server error.", Details = ex.Message });
+            }
+        }
+
+        [HttpPost("approveRequest")]
+        [SwaggerOperation(Summary = "Approve pending requests", Description = "Allow process an employee request.")]
+        [ProducesResponseType(StatusCodes.Status200OK)]
+        [ProducesResponseType(StatusCodes.Status400BadRequest)]
+        [ProducesResponseType(StatusCodes.Status500InternalServerError)]
+        public async Task<IActionResult> ProcessRequest(long requestId)
+        {
+            if (requestId <= 0)
+                return BadRequest(new { Message = "Invalid request ID." });
+
+            try
+            {
+                var response = await employeeRequestService.UpdateEmployeeRequest(requestId).ConfigureAwait(false);
+                if (response == null)
+                    return BadRequest(new { Message = "Unable to update request." });
                 return Ok(response);
             }
             catch (Exception ex)

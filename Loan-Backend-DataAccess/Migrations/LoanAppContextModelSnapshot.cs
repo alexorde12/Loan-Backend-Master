@@ -242,6 +242,9 @@ namespace Loan_Backend_DataAccess.Migrations
                     b.Property<long>("EmployeeId")
                         .HasColumnType("bigint");
 
+                    b.Property<long>("LenderId")
+                        .HasColumnType("bigint");
+
                     b.Property<DateTime>("ModifiedDate")
                         .HasColumnType("datetime(6)");
 

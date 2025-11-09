@@ -14,7 +14,8 @@ namespace Loan_Backend_Services
         IUserRepository userRepository,
         IRolRepository roleRepository,
         IPasswordHasher<EmployeeRequestDto> passwordHasher,
-        ILenderRepository lenderRepository) : ILenderEmployeeService
+        ILenderRepository lenderRepository,
+        IEmployeeRequestService employeeRequestService) : ILenderEmployeeService
     {
         public async Task<PartialEmployeeResponseDto> AddPartialEmployee(EmployeeRequestDto request)
         {
@@ -30,7 +31,9 @@ namespace Loan_Backend_Services
             employeeEntity.User = userToProcess;
             var employeeSavedEntity = await lenderEmployeeRepository.Add(employeeEntity);
 
-            if (employeeSavedEntity != null)
+            var employeeRequestSavedEntity = await employeeRequestService.AddEmployeeRequest(new EmployeeRequestsDto { EmployeeId = employeeSavedEntity.Id });
+
+            if (employeeSavedEntity != null && employeeRequestSavedEntity != null)
             {
                 response = new PartialEmployeeResponseDto
                 {
@@ -38,7 +41,10 @@ namespace Loan_Backend_Services
                     Lastname = employeeSavedEntity.Lastname,
                     Username = userToProcess.Username,
                     Role = userToProcess.Rol!.Name,
-                    Status = userToProcess.Status
+                    Status = userToProcess.Status,
+                    EmployeeRequestId = employeeRequestSavedEntity.Id,
+                    EmployeeRequestStatus = employeeRequestSavedEntity.Status,
+                    EmployeeRequestResponse = employeeRequestSavedEntity.Response
                 };
             }
 

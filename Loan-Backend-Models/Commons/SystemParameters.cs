@@ -15,5 +15,8 @@
         public static readonly long EmployeeRoleId = 2;
         public static readonly long CompanyRoleId = 3;
         public static readonly long BaseUserRoleId = 4; 
+
+        public const string EmployeeRequestCreated = "Request created and sent to Lender.";
+        public const string EmployeeRequestProcessed = "Request processed by Lender.";
     }
 }

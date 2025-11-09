@@ -1,4 +1,5 @@
 ﻿using Loan_Backend_Models.Commons;
+using Loan_Backend_Models.Dtos;
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 
@@ -11,6 +12,8 @@ namespace Loan_Backend_Models.Schema
         public long Id { get; set; }
 
         public long EmployeeId { get; set; }
+
+        public long LenderId { get; set; }
 
         public required string Status { get; set; }
 
