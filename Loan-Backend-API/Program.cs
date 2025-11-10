@@ -1,8 +1,13 @@
+using HealthChecks.UI.Client;
 using Loan_Backend_API.Extensions;
+using Loan_Backend_API.Filters;
 using Loan_Backend_API.Middlewares;
 using Loan_Backend_DataAccess;
+using Loan_Backend_Models.Commons;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.AspNetCore.Diagnostics.HealthChecks;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Diagnostics.HealthChecks;
 using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi.Models;
 using System.Text;
@@ -61,9 +66,19 @@ builder.Services.RegisterServices();
 builder.Services.RegisterValidators();
 builder.Services.RegisterHelpers();
 
+builder.Services.AddHealthChecks()
+    .AddCheck("api_uptime", () => HealthCheckResult.Healthy("API working."))
+    .AddMySql(
+        connectionString: configuration.GetConnectionString(SystemParameters.DatabaseMySqlConnectionstring)!,
+        name: "mysql_db_check",
+        failureStatus: HealthStatus.Unhealthy,
+        tags: ["db", "ready"]);
+
 builder.Services.AddSwaggerGen(options =>
 {
     options.SwaggerDoc("v1", new OpenApiInfo { Title = "Loan API", Version = "v1" });
+
+    options.DocumentFilter<HealthCheckDocumentFilter>();
 
     options.AddSecurityDefinition("Bearer", new OpenApiSecurityScheme
     {
@@ -135,5 +150,11 @@ app.UseMiddleware<UserStatusMiddleware>();
 app.UseAuthorization();
 
 app.MapControllers();
+
+app.MapHealthChecks("/hc", new HealthCheckOptions()
+{
+    Predicate = _ => true,
+    ResponseWriter = UIResponseWriter.WriteHealthCheckUIResponse
+});
 
 app.Run();
