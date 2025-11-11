@@ -1,5 +1,6 @@
 ﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Swashbuckle.AspNetCore.Annotations;
 using System.Security.Claims;
 
 namespace Loan_Backend_API.Controllers
@@ -11,8 +12,14 @@ namespace Loan_Backend_API.Controllers
     [Authorize] // Todos los endpoints en este controlador requieren un JWT válido
     public class DataController : ControllerBase
     {
+        private static readonly string[] value = ["Dato Secreto 1", "Dato Secreto 2", "Dato Secreto 3"];
+
         // Endpoint 1: Acceso autorizado y lectura de Claims del token
         [HttpGet("protected")]
+        [SwaggerOperation(Summary = "Get dummy data", Description = "Allow get dummy data")]
+        [ProducesResponseType(typeof(object), StatusCodes.Status200OK)]
+        [ProducesResponseType(StatusCodes.Status400BadRequest)]
+        [ProducesResponseType(StatusCodes.Status500InternalServerError)]
         public IActionResult GetProtectedData()
         {
             // Cuando la solicitud llega aquí, ya sabemos que el token es válido y no está expirado.
@@ -31,7 +38,7 @@ namespace Loan_Backend_API.Controllers
                     Username = userName,
                     Role = role
                 },
-                Data = new[] { "Dato Secreto 1", "Dato Secreto 2", "Dato Secreto 3" }
+                Data = value
             });
         }
 
@@ -39,6 +46,10 @@ namespace Loan_Backend_API.Controllers
         // Solo permite el acceso si el token contiene el ClaimTypes.Role igual a "Admin"
         [HttpGet("admin-only")]
         [Authorize(Roles = "Admin")]
+        [SwaggerOperation(Summary = "Get dummy data", Description = "Allow get dummy data")]
+        [ProducesResponseType(typeof(object), StatusCodes.Status200OK)]
+        [ProducesResponseType(StatusCodes.Status400BadRequest)]
+        [ProducesResponseType(StatusCodes.Status500InternalServerError)]
         public IActionResult GetAdminData()
         {
             // Si el usuario no tiene el rol "Admin" en su token, el API retornará un 403 Forbidden.
@@ -52,6 +63,10 @@ namespace Loan_Backend_API.Controllers
         // Endpoint 3: Excepción de la regla del controlador (Público)
         [HttpGet("public")]
         [AllowAnonymous] // Permite el acceso a este método incluso si el controlador está protegido con [Authorize]
+        [SwaggerOperation(Summary = "Get dummy data", Description = "Allow get dummy data")]
+        [ProducesResponseType(typeof(object), StatusCodes.Status200OK)]
+        [ProducesResponseType(StatusCodes.Status400BadRequest)]
+        [ProducesResponseType(StatusCodes.Status500InternalServerError)]
         public IActionResult GetPublicData()
         {
             return Ok(new { Message = "Este endpoint es público (AllowAnonymous)." });

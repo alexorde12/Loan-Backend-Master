@@ -15,14 +15,12 @@ namespace Loan_Backend_DataAccess.Repositories
 
         public async Task<bool> Delete(long id)
         {
-            bool response = false;
             var entity = await context.EmployeeRequests.FindAsync(id) ?? throw new InvalidOperationException(
                     "An error ocurred deleting entity in database. Entity not found.");
 
             context.EmployeeRequests.Remove(entity);
             await context.SaveChangesAsync();
-            response = true;
-            return response;
+            return true;
         }
 
         public async Task<IEnumerable<EmployeeRequest>> GetAllByLender(long lenderId)

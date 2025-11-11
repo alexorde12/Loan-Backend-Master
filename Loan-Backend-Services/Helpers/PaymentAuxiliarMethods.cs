@@ -15,7 +15,7 @@ namespace Loan_Backend_Services.Helpers
 
             // 3. Determinar la Amortización de Capital
 
-            // Si el monto pagado es menor o igual al interés, todo o la mayoría va a intereses.
+            // Si el monto pagado es menor o igual al interés, to-do o la mayoría va a intereses.
             if (paymentIfo.AmountPaid <= paymentIfo.InterestPaid)
             {
                 paymentIfo.AmortizedCapital = 0m;
