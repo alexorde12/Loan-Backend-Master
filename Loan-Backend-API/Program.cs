@@ -134,7 +134,7 @@ try
     {
         var dbContext = scope.ServiceProvider.GetRequiredService<LoanAppContext>();
 
-        dbContext.Database.Migrate();
+        await dbContext.Database.MigrateAsync();
     }
 
     logger.LogInformation("Migrations applied succesfully (or up to date).");
@@ -157,4 +157,4 @@ app.MapHealthChecks("/hc", new HealthCheckOptions()
     ResponseWriter = UIResponseWriter.WriteHealthCheckUIResponse
 });
 
-app.Run();
+await app.RunAsync();

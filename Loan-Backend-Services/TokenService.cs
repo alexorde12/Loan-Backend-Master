@@ -41,6 +41,19 @@ namespace Loan_Backend_Services
             }
         }
 
+        public async Task<bool> RemoveRefreshToken(long tokenId)
+        {
+            bool response = false;
+            var token = await context.RefreshTokens.FindAsync(tokenId);
+            if (token != null)
+            {
+                context.Remove(token);
+                await context.SaveChangesAsync();
+                response = true;
+            }
+            return response;
+        }
+
         public async Task<RefreshToken?> GetToken(string refreshToken)
         {
             return await context.RefreshTokens

@@ -7,7 +7,7 @@ namespace Loan_Backend_Services.Interfaces
     {
         string GenerateJwtToken(string username, string role);
         string GenerateRefreshToken();
-        Task<UserRequestDto> VerifyUserInformation(LoginRequestDto loginRequestDto);
+        Task<UserRequestDto> VerifyUserInformation(string username);
         bool VerifyPassword(UserRequestDto userRequest, string incomingPassword);
     }
 }

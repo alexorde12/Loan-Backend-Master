@@ -1,11 +1,8 @@
-﻿using Loan_Backend_DataAccess.Mappers;
-using Loan_Backend_Models.Commons;
+﻿using Loan_Backend_Models.Commons;
 using Loan_Backend_Models.Dtos;
-using Loan_Backend_Models.Dtos.Entities.Request;
 using Loan_Backend_Services.Interfaces;
 using Loan_Backend_Services.Interfaces.Auth;
 using Microsoft.AspNetCore.Authorization;
-using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 
 namespace Loan_Backend_API.Controllers
@@ -19,7 +16,7 @@ namespace Loan_Backend_API.Controllers
         [HttpPost("login")]
         public async Task<IActionResult> Login([FromBody] LoginRequestDto model)
         {
-            var userInfo = await authService.VerifyUserInformation(model);
+            var userInfo = await authService.VerifyUserInformation(model.Username);
 
             if (userInfo == null)
                 return Unauthorized(new { Message = "Invalid credentials." });
@@ -53,7 +50,7 @@ namespace Loan_Backend_API.Controllers
                 return BadRequest(new { Message = "Refresh token is required." });
             }
 
-            // 1. Validar en la DB: busca que no esté revocado y no haya expirado.
+            // 1. Validate in DB: search the token is not revoked and not expired
             var storedToken = await tokenService.GetValidRefreshToken(request.RefreshToken);
 
             if (storedToken == null)
@@ -61,19 +58,21 @@ namespace Loan_Backend_API.Controllers
                 return Unauthorized(new { Message = "Invalid or expired Refresh Token." });
             }
 
-            // 2. Revocar el token usado (Token Rotation)
+            // 2. Revoke used token (Token Rotation)
             await tokenService.RevokeRefreshToken(storedToken.Id);
 
-            // 3. Simulación de datos del usuario (usando el UserId del token almacenado)
-            var username = "Churumaju";
-            var role = "Superadmin";
+            // 3. Get user information to include it in the new access token
+            var userInfo = await authService.VerifyUserInformation(storedToken.UserId);
 
-            // 4. Generar nuevos tokens
-            var newAccessToken = authService.GenerateJwtToken(username, role);
+            // 4. Generate new tokens
+            var newAccessToken = authService.GenerateJwtToken(userInfo.Email, userInfo.Role!);
             var newRefreshToken = authService.GenerateRefreshToken();
 
-            // 5. Almacenar el nuevo Refresh Token en la DB
+            // 5. Store the new refresh token in DB
             await tokenService.SaveRefreshToken(newRefreshToken, storedToken.UserId);
+
+            // 6. Remove revoked refresh token from the DB
+            await tokenService.RemoveRefreshToken(storedToken.Id);
 
             return Ok(new
             {

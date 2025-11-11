@@ -71,9 +71,9 @@ namespace Loan_Backend_Services
                 passwordVerificationResult == PasswordVerificationResult.SuccessRehashNeeded;
         }
 
-        public async Task<UserRequestDto> VerifyUserInformation(LoginRequestDto loginRequestDto)
+        public async Task<UserRequestDto> VerifyUserInformation(string username)
         {
-            var userLoginInfo = await userService.GetUser(loginRequestDto.Username);
+            var userLoginInfo = await userService.GetUser(username);
             if (userLoginInfo == null)
                 return null!;
 
