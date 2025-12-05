@@ -37,6 +37,7 @@ services:
       # (C) ¡CADENA DE CONEXIÓN! Usamos el nombre que tu código espera.
       #     El host SIEMPRE debe ser el nombre del servicio: mysql_db
       DB_CONNECTION_STRING: "Server=mysql_db;Port=3306;Database=${MYSQL_DATABASE};Uid=root;Pwd=${MYSQL_ROOT_PASSWORD};"
+      DOTNET_ENVIRONMENT: Development
       
     depends_on:
       - mysql_db
