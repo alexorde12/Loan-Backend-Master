@@ -8,6 +8,8 @@ Este proyecto usa dos archivos docker-compose separados para permitir actualizar
 |---------|-------------|
 | `docker-compose.db.yml` | Base de datos MySQL |
 | `docker-compose.api.yml` | API .NET (con versionamiento semantico) |
+| `deploy-api.sh` | Script para desplegar nuevas versiones |
+| `rollback-api.sh` | Script para rollback a versiones anteriores |
 
 ## Requisitos Previos
 
@@ -31,7 +33,22 @@ La API soporta versionamiento semantico (SemVer). Usa el formato `MAJOR.MINOR.PA
 
 ---
 
-## Comandos
+## Scripts (Forma Rapida)
+
+```bash
+# Desplegar nueva version
+./deploy-api.sh 1.0.0
+
+# Actualizar a nueva version
+./deploy-api.sh 1.1.0
+
+# Rollback a version anterior
+./rollback-api.sh 1.0.0
+```
+
+---
+
+## Comandos Manuales
 
 ### 1. Levantar la Base de Datos (solo la primera vez)
 
