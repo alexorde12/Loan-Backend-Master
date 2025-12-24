@@ -5,6 +5,6 @@ namespace Loan_Backend_Services.Interfaces
 {
     public interface ILenderService
     {
-        Task<LenderResponseDto> AddLender(LenderRequestDto lenderRequest);
+        Task<LenderResponseDto> AddLender(LenderRequestDto lenderRequest, string username);
     }
 }

@@ -14,11 +14,11 @@ namespace Loan_Backend_Services
         IRolRepository roleRepository,
         IUserRepository userRepository) : ILenderService
     {
-        public async Task<LenderResponseDto> AddLender(LenderRequestDto lenderRequest)
+        public async Task<LenderResponseDto> AddLender(LenderRequestDto lenderRequest, string username)
         {
             LenderResponseDto response = null!;
 
-            var userRelated = await userService.GetUser(lenderRequest.Username);
+            var userRelated = await userService.GetUser(username);
             var rolUpdatedEntity = await roleRepository.GetById(SystemParameters.CompanyRoleId);
             userRelated!.Rol = rolUpdatedEntity;
             await userRepository.Update(userRelated);
@@ -26,7 +26,7 @@ namespace Loan_Backend_Services
             if (userRelated == null)
                 return response;
 
-            var lenderEntity = lenderRequest.ToLenderDbModel(userRelated);
+            var lenderEntity = lenderRequest.ToLenderDbModel(userRelated, username);
             var lenderSavedEntity = await lenderRepository.Add(lenderEntity);
 
             if (lenderSavedEntity != null)
