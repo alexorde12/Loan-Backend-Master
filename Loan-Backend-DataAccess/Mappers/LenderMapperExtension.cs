@@ -14,7 +14,9 @@ namespace Loan_Backend_DataAccess.Mappers
 
             return new Lender
             {
-                RepresentativeName = lenderRequest.Name,
+                RepresentativeName = lenderRequest.RepresentativeName,
+                Name = lenderRequest.Name,
+                LastName = lenderRequest.Lastname,
                 Phone = lenderRequest.Phone,
                 User = userInfo,
                 CreatedDate = DateTime.Now,

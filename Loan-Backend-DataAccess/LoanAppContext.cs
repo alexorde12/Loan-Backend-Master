@@ -18,10 +18,6 @@ namespace Loan_Backend_DataAccess
                 .HasIndex(u => u.Username)
                 .IsUnique();
 
-            modelBuilder.Entity<LenderEmployee>()
-                .HasIndex(e => e.Email)
-                .IsUnique();
-
             base.OnModelCreating(modelBuilder);
         }
 

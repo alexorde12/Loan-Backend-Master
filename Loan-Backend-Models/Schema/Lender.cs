@@ -12,10 +12,19 @@ namespace Loan_Backend_Models.Schema
         public long Id { get; set; }
 
         [StringLength(100)]
-        public required string RepresentativeName { get; set; }
+        public string? RepresentativeName { get; set; }
+
+        [StringLength(50)]
+        public required string Name { get; set; }
+
+        [StringLength(50)]
+        public required string LastName { get; set; }
 
         [StringLength(15)]
         public required string Phone { get; set; }
+
+        [StringLength(100)]
+        public string? Address { get; set; }
 
         public long? UserId { get; set; }
 

@@ -38,7 +38,8 @@ namespace Loan_Backend_API.Controllers
             {
                 Token = accessToken,
                 RefreshToken = refreshToken,
-                Message = "Login succesfully. Use the token to access and RefreshToken to renew."
+                Message = "Login succesfully. Use the token to access and RefreshToken to renew.",
+                userInfo
             });
         }
 

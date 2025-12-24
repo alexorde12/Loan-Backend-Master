@@ -1,5 +1,6 @@
 ﻿using Loan_Backend_DataAccess.Helpers;
 using Loan_Backend_Models.Dtos.Entities.Request;
+using Loan_Backend_Models.Dtos.Transactions;
 using Loan_Backend_Models.Enums;
 using Loan_Backend_Models.Schema;
 using Loan_Backend_Models.Schema.Auth;
@@ -14,7 +15,8 @@ namespace Loan_Backend_DataAccess.Mappers
             {
                 Email = user.Username,
                 Password = user.Password,
-                Role = user.Rol?.Name
+                Role = user.Rol?.Name,
+                PersonalInfo = user.GetPersonalInfoDto()
             };
         }
 
@@ -49,6 +51,25 @@ namespace Loan_Backend_DataAccess.Mappers
                 CreatedUser = AuditHelper.DefineAuditUser(request.User!),
                 ModifiedDate = DateTime.Now,
                 ModifiedUser = AuditHelper.DefineAuditUser(request.User!)
+            };
+        }
+
+        private static PersonalInfoDto GetPersonalInfoDto(this User user)
+        {
+            if (user.LenderEmployee == null && user.Lender == null)
+                return null!;
+
+            string entityType = user.LenderEmployee != null ? "Lender Employee" : "Lender";
+            bool isEmployee = user.LenderEmployee != null;
+
+            return new PersonalInfoDto
+            {
+                RepresentativeName = !isEmployee ? user.Lender?.RepresentativeName : string.Empty,
+                Name = isEmployee ? user.LenderEmployee?.Name : user.Lender?.Name,
+                Lastname = isEmployee ? user.LenderEmployee?.Lastname : user.Lender?.LastName,
+                Phone = isEmployee ? user.LenderEmployee?.Phone : user.Lender?.Phone,
+                Address = isEmployee ? user.LenderEmployee?.Address : user.Lender?.Address,
+                EntityType = entityType
             };
         }
     }
