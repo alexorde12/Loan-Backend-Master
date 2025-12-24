@@ -1,0 +1,32 @@
+version: '3.8'
+
+# Docker Compose para la BASE DE DATOS
+# Ejecutar con: docker-compose -f docker-compose.db.yml up -d
+
+services:
+  mysql_db:
+    image: mysql:8.0
+    container_name: loan-mysql-db
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+      MYSQL_DATABASE: ${MYSQL_DATABASE}
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql-data:/var/lib/mysql
+    networks:
+      - loan-network
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-p${MYSQL_ROOT_PASSWORD}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  mysql-data:
+
+networks:
+  loan-network:
+    name: loan-network
+    driver: bridge
