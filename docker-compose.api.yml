@@ -1,0 +1,36 @@
+version: '3.8'
+
+# Docker Compose para la API
+# Ejecutar con: VERSION=1.0.0 docker-compose -f docker-compose.api.yml up -d --build
+
+services:
+  loan_backend_api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: loan-backend-api:${VERSION:-latest}
+    container_name: loan-backend-api
+    restart: always
+    ports:
+      - "5000:8080"
+    environment:
+      # Variables para el script 'entrypoint.sh' (espera activa)
+      DB_HOST: "loan-mysql-db"
+      DB_PORT: "3306"
+
+      # Variables para la API .NET
+      Authentication__SecretKey: ${JWT_SECRET_KEY}
+
+      # Cadena de conexion - usa el nombre del contenedor de la DB
+      DB_CONNECTION_STRING: "Server=loan-mysql-db;Port=3306;Database=${MYSQL_DATABASE};Uid=root;Pwd=${MYSQL_ROOT_PASSWORD};"
+      DOTNET_ENVIRONMENT: Development
+
+      # Version de la API (para health checks o logs)
+      API_VERSION: ${VERSION:-latest}
+    networks:
+      - loan-network
+
+networks:
+  loan-network:
+    external: true
+    name: loan-network
