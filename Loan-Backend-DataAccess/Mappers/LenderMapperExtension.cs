@@ -7,7 +7,7 @@ namespace Loan_Backend_DataAccess.Mappers
 {
     public static class LenderMapperExtension
     {
-        public static Lender ToLenderDbModel(this LenderRequestDto lenderRequest, User userInfo, string username)
+        public static Lender ToLenderDbModel(this LenderRequestDto lenderRequest, User userInfo)
         {
             if (lenderRequest == null || userInfo == null)
                 return null!;
@@ -20,9 +20,9 @@ namespace Loan_Backend_DataAccess.Mappers
                 Phone = lenderRequest.Phone,
                 User = userInfo,
                 CreatedDate = DateTime.Now,
-                CreatedUser = AuditHelper.DefineAuditUser(username),
+                CreatedUser = AuditHelper.DefineAuditUser(userInfo.Username),
                 ModifiedDate = DateTime.Now,
-                ModifiedUser = AuditHelper.DefineAuditUser(username)
+                ModifiedUser = AuditHelper.DefineAuditUser(userInfo.Username)
             };
         }
     }

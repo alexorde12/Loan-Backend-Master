@@ -26,7 +26,7 @@ namespace Loan_Backend_Services
             if (userRelated == null)
                 return response;
 
-            var lenderEntity = lenderRequest.ToLenderDbModel(userRelated, username);
+            var lenderEntity = lenderRequest.ToLenderDbModel(userRelated);
             var lenderSavedEntity = await lenderRepository.Add(lenderEntity);
 
             if (lenderSavedEntity != null)
