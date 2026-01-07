@@ -20,9 +20,9 @@ namespace Loan_Backend_DataAccess.Mappers
                 Phone = lenderRequest.Phone,
                 User = userInfo,
                 CreatedDate = DateTime.Now,
-                CreatedUser = AuditHelper.DefineAuditUser(lenderRequest.Username!),
+                CreatedUser = AuditHelper.DefineAuditUser(userInfo.Username),
                 ModifiedDate = DateTime.Now,
-                ModifiedUser = AuditHelper.DefineAuditUser(lenderRequest.Username!)
+                ModifiedUser = AuditHelper.DefineAuditUser(userInfo.Username)
             };
         }
     }

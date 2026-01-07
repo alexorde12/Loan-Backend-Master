@@ -27,7 +27,11 @@ namespace Loan_Backend_API.Controllers
             await lenderRequestValidator.ValidateAndThrowAsync(request).ConfigureAwait(false);
             try
             {
-                var response = await lenderService.AddLender(request).ConfigureAwait(false);
+                var username = User.FindFirst(System.Security.Claims.ClaimTypes.Name)?.Value;
+                if (string.IsNullOrEmpty(username))
+                    return Unauthorized(new { Message = "Unable to identify user from token." });
+
+                var response = await lenderService.AddLender(request, username).ConfigureAwait(false);
                 if (response == null)
                     return BadRequest(new { Message = "Unable to create lender." });
                 return Ok(response);

@@ -9,10 +9,6 @@ namespace Loan_Backend_API.Validators
     {
         public LenderRequestValidator()
         {
-            RuleFor(x => x.Username)
-                .Must(x => !string.IsNullOrEmpty(x))
-                .WithMessage(LenderRequestErrorMessages.Username);
-
             RuleFor(x => x.Name)
                 .Must(x => !string.IsNullOrEmpty(x))
                 .WithMessage(LenderRequestErrorMessages.Name);
