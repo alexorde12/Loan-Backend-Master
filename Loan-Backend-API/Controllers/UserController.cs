@@ -32,7 +32,11 @@ namespace Loan_Backend_API.Controllers
             }
             catch (Exception ex)
             {
-                return StatusCode(500, new { Message = "Internal server error.", Details = ex.Message });
+                string messsage = null!;
+                if (ex.Message.Contains("Duplicate entry"))
+                    messsage = "Email already registered.";
+
+                return StatusCode(500, new { Message = messsage ?? "Internal server error.", Details = ex.Message });
             }
         }
 
