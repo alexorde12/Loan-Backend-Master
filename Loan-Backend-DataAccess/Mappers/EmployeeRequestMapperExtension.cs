@@ -21,9 +21,9 @@ namespace Loan_Backend_DataAccess.Mappers
                 Status = UserStatuses.Pending.ToString(),
                 Response = SystemParameters.EmployeeRequestCreated,
                 CreatedDate = DateTime.Now,
-                CreatedUser = AuditHelper.DefineAuditUser(employee.Email!),
+                CreatedUser = AuditHelper.DefineAuditUser(SystemParameters.DefaultUser),
                 ModifiedDate = DateTime.Now,
-                ModifiedUser = AuditHelper.DefineAuditUser(employee.Email!)
+                ModifiedUser = AuditHelper.DefineAuditUser(SystemParameters.DefaultUser)
             };
         }
     }

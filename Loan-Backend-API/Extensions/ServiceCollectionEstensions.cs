@@ -15,6 +15,7 @@ using Loan_Backend_Services.Interfaces.Auth;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using System.Diagnostics.CodeAnalysis;
+using System.Threading;
 
 namespace Loan_Backend_API.Extensions
 {
@@ -88,165 +89,56 @@ namespace Loan_Backend_API.Extensions
                     {
                         var dbContext = (LoanAppContext)context;
 
-                        
                         if (dbContext.Roles.Any())
                             return;
 
                         dbContext.Roles.AddRange(
-                            new Role
-                            {
-                                Id = 1,
-                                Name = "Super",
-                                CreatedDate = DateTime.Now,
-                                CreatedUser = SystemParameters.DefaultUser,
-                                ModifiedDate = DateTime.Now,
-                                ModifiedUser = SystemParameters.DefaultUser
-                            },
-                            new Role
-                            {
-                                Id = 2,
-                                Name = "Employee",
-                                CreatedDate = DateTime.Now,
-                                CreatedUser = SystemParameters.DefaultUser,
-                                ModifiedDate = DateTime.Now,
-                                ModifiedUser = SystemParameters.DefaultUser
-                            },
-                            new Role
-                            {
-                                Id = 3,
-                                Name = "Company",
-                                CreatedDate = DateTime.Now,
-                                CreatedUser = SystemParameters.DefaultUser,
-                                ModifiedDate = DateTime.Now,
-                                ModifiedUser = SystemParameters.DefaultUser
-                            },
-                            new Role
-                            {
-                                Id = 4,
-                                Name = "BaseUser",
-                                CreatedDate = DateTime.Now,
-                                CreatedUser = SystemParameters.DefaultUser,
-                                ModifiedDate = DateTime.Now,
-                                ModifiedUser = SystemParameters.DefaultUser
-                            }
-                        );
+                        new Role
+                        {
+                            Id = 1,
+                            Name = "Super",
+                            CreatedDate = DateTime.Now,
+                            CreatedUser = SystemParameters.DefaultUser,
+                            ModifiedDate = DateTime.Now,
+                            ModifiedUser = SystemParameters.DefaultUser
+                        },
+                        new Role
+                        {
+                            Id = 2,
+                            Name = "Company",
+                            CreatedDate = DateTime.Now,
+                            CreatedUser = SystemParameters.DefaultUser,
+                            ModifiedDate = DateTime.Now,
+                            ModifiedUser = SystemParameters.DefaultUser
+                        },
+                        new Role
+                        {
+                            Id = 3,
+                            Name = "Employee",
+                            CreatedDate = DateTime.Now,
+                            CreatedUser = SystemParameters.DefaultUser,
+                            ModifiedDate = DateTime.Now,
+                            ModifiedUser = SystemParameters.DefaultUser
+                        },
+                        new Role
+                        {
+                            Id = 4,
+                            Name = "BaseUser",
+                            CreatedDate = DateTime.Now,
+                            CreatedUser = SystemParameters.DefaultUser,
+                            ModifiedDate = DateTime.Now,
+                            ModifiedUser = SystemParameters.DefaultUser
+                        });
 
 
                         if (dbContext.Users.Any())
                             return;
 
-                        dbContext.Users.Add(
-                            new User
-                            {
-                                Id = 1,
-                                Username = "Churumaju",
-                                Password = "AQAAAAIAAYagAAAAEKh1Z6iuP6r1XdLJV5TfDgIlrAbn3GRKTLLaeY7GCtrm/AWCG6i6dL25OFxqQ/09ZA==",
-                                Status = "Active",
-                                RolId = 1,
-                                CreatedDate = DateTime.Now,
-                                CreatedUser = SystemParameters.DefaultUser,
-                                ModifiedDate = DateTime.Now,
-                                ModifiedUser = SystemParameters.DefaultUser
-                            }
-                        );
-
-
-                        if (dbContext.Lenders.Any())
-                            return;
-
-                        dbContext.Lenders.Add(
-                            new Lender
-                            {
-                                Id = 1,
-                                RepresentativeName = "Principal Lender",
-                                Phone = "987654321",
-                                UserId = 1,
-                                CreatedDate = DateTime.Now,
-                                CreatedUser = SystemParameters.DefaultUser,
-                                ModifiedDate = DateTime.Now,
-                                ModifiedUser = SystemParameters.DefaultUser
-                            }
-                        );
-
-
-                        if (dbContext.LenderEmployees.Any())
-                            return;
-
-                        dbContext.LenderEmployees.Add(
-                            new LenderEmployee
-                            {
-                                Id = 1,
-                                Name = "Jhon",
-                                Lastname = "Doe",
-                                Address = "123 Main St",
-                                Phone = "555-1234",
-                                Email = "jdoe@domain.com",
-                                LenderId = 1,
-                                UserId = 1,
-                                Status = UserStatuses.Active.ToString(),
-                                CreatedDate = DateTime.Now,
-                                CreatedUser = SystemParameters.DefaultUser,
-                                ModifiedDate = DateTime.Now,
-                                ModifiedUser = SystemParameters.DefaultUser
-                            }
-                        );
-
-                        dbContext.SaveChanges();
-                    });
-
-                    options.UseAsyncSeeding(async (context, serviceProvider, cancellationToken) =>
-                    {
-                        var dbContext = (LoanAppContext)context;
-
-
-                        if (await dbContext.Roles.AnyAsync(cancellationToken))
-                            return;
-
-                        await dbContext.Roles.AddRangeAsync(new Role
+                        dbContext.Users.AddRange(
+                        new User
                         {
                             Id = 1,
-                            Name = "Super",
-                            CreatedDate = DateTime.Now,
-                            CreatedUser = SystemParameters.DefaultUser,
-                            ModifiedDate = DateTime.Now,
-                            ModifiedUser = SystemParameters.DefaultUser
-                        },
-                        new Role
-                        {
-                            Id = 1,
-                            Name = "Super",
-                            CreatedDate = DateTime.Now,
-                            CreatedUser = SystemParameters.DefaultUser,
-                            ModifiedDate = DateTime.Now,
-                            ModifiedUser = SystemParameters.DefaultUser
-                        },
-                        new Role
-                            {
-                                Id = 3,
-                                Name = "Company",
-                                CreatedDate = DateTime.Now,
-                                CreatedUser = SystemParameters.DefaultUser,
-                                ModifiedDate = DateTime.Now,
-                                ModifiedUser = SystemParameters.DefaultUser
-                            },
-                            new Role
-                            {
-                                Id = 4,
-                                Name = "BaseUser",
-                                CreatedDate = DateTime.Now,
-                                CreatedUser = SystemParameters.DefaultUser,
-                                ModifiedDate = DateTime.Now,
-                                ModifiedUser = SystemParameters.DefaultUser
-                            });
-
-
-                        if (await dbContext.Users.AnyAsync(cancellationToken))
-                            return;
-
-                        await dbContext.Users.AddAsync(new User
-                        {
-                            Id = 1,
-                            Username = "Churumaju",
+                            Username = "Churumaju@super.com",
                             Password = "AQAAAAIAAYagAAAAEKh1Z6iuP6r1XdLJV5TfDgIlrAbn3GRKTLLaeY7GCtrm/AWCG6i6dL25OFxqQ/09ZA==",
                             Status = "Active",
                             RolId = 1,
@@ -254,47 +146,201 @@ namespace Loan_Backend_API.Extensions
                             CreatedUser = SystemParameters.DefaultUser,
                             ModifiedDate = DateTime.Now,
                             ModifiedUser = SystemParameters.DefaultUser
-                        }, cancellationToken);
-
-
-                        if (await dbContext.Lenders.AnyAsync(cancellationToken))
-                            return;
-
-                        await dbContext.Lenders.AddAsync(new Lender
+                        },
+                        new User
                         {
-                            Id = 1,
-                            RepresentativeName = "Principal Lender",
-                            Phone = "987654321",
-                            UserId = 1,
+                            Id = 2,
+                            Username = "acme@company.com",
+                            Password = "AQAAAAIAAYagAAAAEKh1Z6iuP6r1XdLJV5TfDgIlrAbn3GRKTLLaeY7GCtrm/AWCG6i6dL25OFxqQ/09ZA==",
+                            Status = "Active",
+                            RolId = 2,
                             CreatedDate = DateTime.Now,
                             CreatedUser = SystemParameters.DefaultUser,
                             ModifiedDate = DateTime.Now,
                             ModifiedUser = SystemParameters.DefaultUser
-                        }, cancellationToken);
+                        },
+                        new User
+                        {
+                            Id = 3,
+                            Username = "jhondoe@employee.com",
+                            Password = "AQAAAAIAAYagAAAAEKh1Z6iuP6r1XdLJV5TfDgIlrAbn3GRKTLLaeY7GCtrm/AWCG6i6dL25OFxqQ/09ZA==",
+                            Status = "Active",
+                            RolId = 3,
+                            CreatedDate = DateTime.Now,
+                            CreatedUser = SystemParameters.DefaultUser,
+                            ModifiedDate = DateTime.Now,
+                            ModifiedUser = SystemParameters.DefaultUser
+                        });
 
 
-                        if (await dbContext.LenderEmployees.AnyAsync(cancellationToken))
+                        if (dbContext.Lenders.Any())
                             return;
 
-                        await dbContext.LenderEmployees.AddAsync(new LenderEmployee
+                        dbContext.Lenders.Add(new Lender
+                        {
+                            Id = 1,
+                            RepresentativeName = "Principal Lender",
+                            Name = "LenderCompany",
+                            LastName = "Inc",
+                            Phone = "987654321",
+                            UserId = 2,
+                            CreatedDate = DateTime.Now,
+                            CreatedUser = SystemParameters.DefaultUser,
+                            ModifiedDate = DateTime.Now,
+                            ModifiedUser = SystemParameters.DefaultUser
+                        });
+
+
+                        if (dbContext.LenderEmployees.Any())
+                            return;
+
+                        dbContext.LenderEmployees.Add(new LenderEmployee
                         {
                             Id = 1,
                             Name = "Jhon",
                             Lastname = "Doe",
                             Address = "123 Main St",
                             Phone = "555-1234",
-                            Email = "jdoe@domain.com",
                             Status = UserStatuses.Active.ToString(),
                             LenderId = 1,
-                            UserId = 1,
+                            UserId = 3,
                             CreatedDate = DateTime.Now,
                             CreatedUser = SystemParameters.DefaultUser,
                             ModifiedDate = DateTime.Now,
                             ModifiedUser = SystemParameters.DefaultUser
-                        }, cancellationToken);
+                        });
 
-                        await dbContext.SaveChangesAsync(cancellationToken);
+                        dbContext.SaveChanges();
                     });
+
+                    //options.UseAsyncSeeding(async (context, serviceProvider, cancellationToken) =>
+                    //{
+                    //    var dbContext = (LoanAppContext)context;
+
+
+                    //    if (await dbContext.Roles.AnyAsync(cancellationToken))
+                    //        return;
+
+                    //    await dbContext.Roles.AddRangeAsync(
+                    //    new Role
+                    //    {
+                    //        Id = 1,
+                    //        Name = "Super",
+                    //        CreatedDate = DateTime.Now,
+                    //        CreatedUser = SystemParameters.DefaultUser,
+                    //        ModifiedDate = DateTime.Now,
+                    //        ModifiedUser = SystemParameters.DefaultUser
+                    //    },
+                    //    new Role
+                    //    {
+                    //        Id = 2,
+                    //        Name = "Company",
+                    //        CreatedDate = DateTime.Now,
+                    //        CreatedUser = SystemParameters.DefaultUser,
+                    //        ModifiedDate = DateTime.Now,
+                    //        ModifiedUser = SystemParameters.DefaultUser
+                    //    },
+                    //    new Role
+                    //    {
+                    //        Id = 3,
+                    //        Name = "Employee",
+                    //        CreatedDate = DateTime.Now,
+                    //        CreatedUser = SystemParameters.DefaultUser,
+                    //        ModifiedDate = DateTime.Now,
+                    //        ModifiedUser = SystemParameters.DefaultUser
+                    //    },
+                    //    new Role
+                    //    {
+                    //        Id = 4,
+                    //        Name = "BaseUser",
+                    //        CreatedDate = DateTime.Now,
+                    //        CreatedUser = SystemParameters.DefaultUser,
+                    //        ModifiedDate = DateTime.Now,
+                    //        ModifiedUser = SystemParameters.DefaultUser
+                    //    });
+
+
+                    //    if (await dbContext.Users.AnyAsync(cancellationToken))
+                    //        return;
+
+                    //    await dbContext.Users.AddRangeAsync(
+                    //    new User
+                    //    {
+                    //        Id = 1,
+                    //        Username = "Churumaju@super.com",
+                    //        Password = "AQAAAAIAAYagAAAAEKh1Z6iuP6r1XdLJV5TfDgIlrAbn3GRKTLLaeY7GCtrm/AWCG6i6dL25OFxqQ/09ZA==",
+                    //        Status = "Active",
+                    //        RolId = 1,
+                    //        CreatedDate = DateTime.Now,
+                    //        CreatedUser = SystemParameters.DefaultUser,
+                    //        ModifiedDate = DateTime.Now,
+                    //        ModifiedUser = SystemParameters.DefaultUser
+                    //    },
+                    //    new User
+                    //    {
+                    //        Id = 2,
+                    //        Username = "acme@company.com",
+                    //        Password = "AQAAAAIAAYagAAAAEKh1Z6iuP6r1XdLJV5TfDgIlrAbn3GRKTLLaeY7GCtrm/AWCG6i6dL25OFxqQ/09ZA==",
+                    //        Status = "Active",
+                    //        RolId = 2,
+                    //        CreatedDate = DateTime.Now,
+                    //        CreatedUser = SystemParameters.DefaultUser,
+                    //        ModifiedDate = DateTime.Now,
+                    //        ModifiedUser = SystemParameters.DefaultUser
+                    //    },
+                    //    new User
+                    //    {
+                    //        Id = 3,
+                    //        Username = "jhondoe@employee.com",
+                    //        Password = "AQAAAAIAAYagAAAAEKh1Z6iuP6r1XdLJV5TfDgIlrAbn3GRKTLLaeY7GCtrm/AWCG6i6dL25OFxqQ/09ZA==",
+                    //        Status = "Active",
+                    //        RolId = 3,
+                    //        CreatedDate = DateTime.Now,
+                    //        CreatedUser = SystemParameters.DefaultUser,
+                    //        ModifiedDate = DateTime.Now,
+                    //        ModifiedUser = SystemParameters.DefaultUser
+                    //    });
+
+
+                    //    if (await dbContext.Lenders.AnyAsync(cancellationToken))
+                    //        return;
+
+                    //    await dbContext.Lenders.AddAsync(new Lender
+                    //    {
+                    //        Id = 1,
+                    //        RepresentativeName = "Principal Lender",
+                    //        Name = "LenderCompany",
+                    //        LastName = "Inc",
+                    //        Phone = "987654321",
+                    //        UserId = 2,
+                    //        CreatedDate = DateTime.Now,
+                    //        CreatedUser = SystemParameters.DefaultUser,
+                    //        ModifiedDate = DateTime.Now,
+                    //        ModifiedUser = SystemParameters.DefaultUser
+                    //    }, cancellationToken);
+
+
+                    //    if (await dbContext.LenderEmployees.AnyAsync(cancellationToken))
+                    //        return;
+
+                    //    await dbContext.LenderEmployees.AddAsync(new LenderEmployee
+                    //    {
+                    //        Id = 1,
+                    //        Name = "Jhon",
+                    //        Lastname = "Doe",
+                    //        Address = "123 Main St",
+                    //        Phone = "555-1234",
+                    //        Status = UserStatuses.Active.ToString(),
+                    //        LenderId = 1,
+                    //        UserId = 3,
+                    //        CreatedDate = DateTime.Now,
+                    //        CreatedUser = SystemParameters.DefaultUser,
+                    //        ModifiedDate = DateTime.Now,
+                    //        ModifiedUser = SystemParameters.DefaultUser
+                    //    }, cancellationToken);
+
+                    //    await dbContext.SaveChangesAsync(cancellationToken);
+                    //});
                 });
             }
         }

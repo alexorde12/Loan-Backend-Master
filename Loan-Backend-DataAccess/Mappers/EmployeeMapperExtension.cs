@@ -21,7 +21,6 @@ namespace Loan_Backend_DataAccess.Mappers
                 Lastname = request.Lastname,
                 Address = request.Address,
                 Phone = request.Phone,
-                Email = request.Email,
                 TotalCashAvalaible = 0,
                 TotalProfitabiility = 0,
                 Status = isCreatedByLender ? UserStatuses.Active.ToString() : UserStatuses.Pending.ToString(),

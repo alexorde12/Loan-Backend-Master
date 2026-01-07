@@ -23,9 +23,6 @@ namespace Loan_Backend_Models.Schema
         [StringLength(15)]
         public string? Phone { get; set; }
 
-        [StringLength(100)]
-        public required string Email { get; set; }
-
         public decimal? TotalCashAvalaible { get; set; }
 
         public decimal? TotalProfitabiility { get; set; }
